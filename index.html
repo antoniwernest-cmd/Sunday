@@ -1,0 +1,1263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cat2Pre Grade 2 Preassessment</title>
+<style>
+*{box-sizing:border-box} body{font-family:Arial,sans-serif;background:#fff8e9;margin:0;padding:16px;text-align:center;color:#111}
+h1{font-size:42px;margin:8px} .hidden{display:none!important}
+button{font-size:19px;font-weight:bold;padding:10px 14px;margin:5px;border:3px solid #222;border-radius:12px;background:white;cursor:pointer}
+.student-panel{background:white;border:4px solid #222;border-radius:20px;max-width:480px;margin:24px auto;padding:22px}
+.student-panel input{font-size:32px;width:170px;text-align:center;border:3px solid #222;border-radius:12px;padding:8px}
+.topbar{position:sticky;top:0;background:#fff8e9;z-index:20;padding:6px;border-bottom:3px solid #222}
+.rule,.live-timer,.page-timer,.page-title{display:inline-block;background:white;border:3px solid #222;border-radius:14px;padding:8px 12px;margin:4px;font-weight:bold}
+.page-title{font-size:24px} .live-timer,.page-timer{font-size:20px} .rule{background:#fffdf0}
+
+.tabs{
+ position:fixed;
+ right:8px;
+ top:120px;
+ width:58px;
+ max-height:70vh;
+ overflow-y:auto;
+ display:flex;
+ flex-direction:column;
+ gap:6px;
+ padding:6px;
+ background:#fff;
+ border:3px solid #222;
+ border-radius:14px;
+ z-index:50;
+}
+.tabs button{
+ font-size:14px;
+ width:40px;
+ height:40px;
+ padding:0;
+ margin:0 auto;
+ border:2px solid #222;
+ border-radius:10px;
+}
+.page-tab.active{background:#222;color:#fff}
+
+.card{background:white;border:4px solid #222;border-radius:20px;max-width:860px;min-height:560px;margin:14px auto;padding:20px;box-shadow:5px 5px 0 #f0b94d}
+.strand{display:inline-block;background:#111;color:white;border-radius:14px;padding:8px 14px;font-size:21px;font-weight:bold;margin-bottom:10px}
+.visual{background:#f7fbff;border:4px solid #222;border-radius:18px;min-height:155px;margin:10px auto 12px;padding:12px;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+.prompt{font-size:25px;line-height:1.35;font-weight:bold;background:#fffdf7;border:3px solid #222;border-radius:18px;padding:18px;margin:12px auto;min-height:105px;display:flex;align-items:center;justify-content:center}
+.cat-picker-wrap{position:relative;width:92%;max-width:560px;margin:16px auto} .cat-picker{font-size:23px;font-weight:bold;width:100%;border:3px solid #222;border-radius:14px;padding:13px;background:#fff9c8;cursor:pointer}
+.cat-picker.correct{background:#bdf5bd} .cat-picker.wrong{background:#ffbaba}
+.cat-menu{display:none;position:absolute;left:0;right:0;top:62px;background:white;border:3px solid #222;border-radius:14px;max-height:210px;overflow-y:auto;z-index:40;box-shadow:4px 4px 0 rgba(0,0,0,.25)}
+.cat-menu.open{display:block} .cat-option{font-size:21px;font-weight:bold;padding:12px;border-bottom:2px solid #ddd;background:white;cursor:pointer} .cat-option:hover{background:#dff0ff}
+.support-box{background:#f7fff7;border:3px solid #222;border-radius:16px;padding:10px;margin:10px auto;max-width:420px}
+.support-options{display:flex;justify-content:center;gap:14px;flex-wrap:wrap} .support-btn{width:82px;height:82px;border:3px solid #222;border-radius:18px;background:white;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:6px}
+.support-btn.selected{outline:5px solid #222;box-shadow:0 0 0 5px #fff,0 0 0 8px #222} .support-btn.locked:not(.selected){opacity:.35} .support-btn.locked{cursor:not-allowed}
+.cute-cat{width:58px;height:50px;border:4px solid #111;border-radius:50% 50% 46% 46%;position:relative;display:inline-block}
+.cute-cat:before,.cute-cat:after{content:"";position:absolute;top:-17px;width:22px;height:22px;border:4px solid #111;background:inherit;transform:rotate(45deg);z-index:0}
+.cute-cat:before{left:4px} .cute-cat:after{right:4px}
+.cat-eyes:before,.cat-eyes:after{content:"";position:absolute;top:18px;width:7px;height:7px;background:#111;border-radius:50%;z-index:2} .cat-eyes:before{left:17px} .cat-eyes:after{right:17px}
+.cat-nose{position:absolute;left:50%;top:29px;transform:translateX(-50%);width:8px;height:6px;background:#111;border-radius:50%;z-index:2} .cat-smile{position:absolute;left:50%;top:34px;transform:translateX(-50%);font-size:13px;font-weight:bold;z-index:2}
+.cat-white{background:#fff} .cat-grey{background:#9e9e9e} .cat-orange{background:#f4a340}
+.track{font-weight:bold;margin-top:10px} .track span{display:inline-block;border:2px solid #222;border-radius:8px;background:#f7f7f7;padding:4px 7px;margin:2px}
+.msg{font-weight:bold;font-size:23px;min-height:32px}
+.block{display:inline-flex;align-items:center;justify-content:center;border:3px solid #222;background:#ddeeff;font-weight:bold} .hundred{width:80px;height:80px;background:repeating-linear-gradient(0deg,#ddeeff 0 7px,#b6d8ff 7px 8px),repeating-linear-gradient(90deg,transparent 0 7px,#7aa9d8 7px 8px)} .ten{width:18px;height:90px;background:repeating-linear-gradient(0deg,#ffe49c 0 8px,#c99822 8px 9px)} .one{width:24px;height:24px;background:#ffd76b}
+.dot{width:34px;height:34px;border-radius:50%;background:#111;display:inline-block;margin:4px} .openDot{width:42px;height:42px;border:4px solid #111;border-radius:50%;display:inline-block;margin:4px}
+.shape{font-size:46px;margin:4px} .fractionCircle{width:130px;height:130px;border:5px solid #111;border-radius:50%;background:conic-gradient(#8ecaff 0 180deg,#fff 180deg 360deg)} .thirdCircle{width:130px;height:130px;border:5px solid #111;border-radius:50%;background:conic-gradient(#8ecaff 0 120deg,#fff 120deg 360deg)} .quarterCircle{width:120px;height:120px;border:5px solid #111;border-radius:50%;background:conic-gradient(#8ecaff 0 180deg,#fff 180deg 360deg)} .bar{display:inline-block;background:#8ecaff;border:3px solid #111;margin:4px;width:38px;vertical-align:bottom} .balance{font-size:42px;font-weight:bold} .coin{width:70px;height:70px;border-radius:50%;background:#ffd76b;border:4px solid #111;display:inline-flex;align-items:center;justify-content:center;font-weight:bold;font-size:20px}
+.tabs::-webkit-scrollbar{width:8px}
+.tabs::-webkit-scrollbar-thumb{background:#888;border-radius:8px}
+@media(max-width:520px){
+.tabs{
+ right:2px;
+ top:95px;
+ width:50px;
+ max-height:65vh;
+}
+.tabs button{
+ width:34px;
+ height:34px;
+ font-size:12px;
+}
+body{padding:6px} h1{font-size:32px} button{font-size:16px;padding:8px 10px} .prompt{font-size:20px;min-height:95px;padding:12px} .cat-picker{font-size:19px} .card{padding:10px;min-height:520px} .visual{min-height:135px}}
+</style>
+</head>
+<body>
+<main>
+<h1>🐱🧮 Cat2Pre</h1>
+<p>Grade 2 Math Preassessment</p>
+
+<section id="studentPanel" class="student-panel">
+<label><b>Student ID Number</b></label><br>
+<input id="studentIdEntry" inputmode="numeric" maxlength="4" placeholder="4 digits"><br>
+<button id="startBtn" type="button">🚀 Start</button>
+<p id="idMessage"></p>
+</section>
+
+<section id="gamePanel" class="hidden">
+<div class="topbar">
+<div class="rule">Use the picture. Choose the best answer.</div><br>
+<div id="liveTimer" class="live-timer">⏱️ Total: 0 min 0 sec</div>
+<div id="pageTimer" class="page-timer">⏳ Page: 0 min 0 sec</div>
+<div id="pageTitle" class="page-title">Page 1 of 34</div>
+<button id="resetBtn" type="button">🔄 Reset</button>
+<div class="tabs" id="tabs"></div>
+</div>
+<div id="activity"></div>
+<button id="backBtn" type="button">⬅️ Back</button>
+<button id="checkBtn" type="button">✅ Check Page</button>
+<button id="nextBtn" type="button">➡️ Next</button>
+<button id="submitBtn" type="button">📩 Submit Assessment</button>
+<div id="message" class="msg"></div>
+</section>
+
+<form id="netlifyForm" name="cat2pre-assessment" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;">
+<input type="hidden" name="form-name" value="cat2pre-assessment">
+<p><label>Do not fill this out <input name="bot-field"></label></p>
+<input type="hidden" name="student_id" id="student_id">
+<input type="hidden" name="score" id="score">
+<input type="hidden" name="total" id="total">
+<input type="hidden" name="total_marks" id="total_marks">
+<input type="hidden" name="score_percent" id="score_percent">
+<input type="hidden" name="started_at" id="started_at">
+<input type="hidden" name="completed_at" id="completed_at">
+<input type="hidden" name="minutes_taken" id="minutes_taken">
+<input type="hidden" name="seconds_taken" id="seconds_taken">
+<input type="hidden" name="questions_attempted" id="questions_attempted">
+<input type="hidden" name="unattempted_count" id="unattempted_count">
+<input type="hidden" name="correct_count" id="correct_count">
+<input type="hidden" name="incorrect_count" id="incorrect_count">
+<input type="hidden" name="first_try_correct" id="first_try_correct">
+<input type="hidden" name="total_attempts" id="total_attempts">
+<input type="hidden" name="extra_attempts" id="extra_attempts">
+<input type="hidden" name="total_self_corrections" id="total_self_corrections">
+<input type="hidden" name="seconds_per_question" id="seconds_per_question">
+<input type="hidden" name="accuracy_points" id="accuracy_points">
+<input type="hidden" name="first_try_points" id="first_try_points">
+<input type="hidden" name="attempt_points" id="attempt_points">
+<input type="hidden" name="time_points" id="time_points">
+<input type="hidden" name="cat_diagnostic_score" id="cat_diagnostic_score">
+<input type="hidden" name="diagnostic_band" id="diagnostic_band">
+<input type="hidden" name="submission_type" id="submission_type">
+<input type="hidden" name="override_used" id="override_used">
+<input type="hidden" name="page_visits" id="page_visits">
+<input type="hidden" name="results_json" id="results_json">
+<input type="hidden" name="navigation_sequence" id="navigation_sequence">
+<input type="hidden" name="total_navigation_moves" id="total_navigation_moves">
+<input type="hidden" name="total_question_time_seconds" id="total_question_time_seconds">
+<input type="hidden" name="average_question_time_seconds" id="average_question_time_seconds">
+<input type="hidden" name="total_time_after_correct_seconds" id="total_time_after_correct_seconds">
+<input type="hidden" name="total_attempt_timing_json" id="total_attempt_timing_json">
+<input type="hidden" name="teacher_support_summary" id="teacher_support_summary">
+<input type="hidden" name="teacher_support_json" id="teacher_support_json">
+<input type="hidden" name="support_independent_count" id="support_independent_count">
+<input type="hidden" name="support_some_count" id="support_some_count">
+<input type="hidden" name="support_full_count" id="support_full_count">
+<input type="hidden" name="support_unmarked_count" id="support_unmarked_count">
+<input type="hidden" name="q1_1_strand" id="q1_1_strand">
+<input type="hidden" name="q1_1_prompt" id="q1_1_prompt">
+<input type="hidden" name="q1_1_visual" id="q1_1_visual">
+<input type="hidden" name="q1_1_correct_answer" id="q1_1_correct_answer">
+<input type="hidden" name="q1_1_student_answer" id="q1_1_student_answer">
+<input type="hidden" name="q1_1_first_checked_answer" id="q1_1_first_checked_answer">
+<input type="hidden" name="q1_1_attempt_count" id="q1_1_attempt_count">
+<input type="hidden" name="q1_1_attempt_index" id="q1_1_attempt_index">
+<input type="hidden" name="q1_1_attempt_history" id="q1_1_attempt_history">
+<input type="hidden" name="q1_1_correct_after_attempt" id="q1_1_correct_after_attempt">
+<input type="hidden" name="q1_1_teacher_support_level" id="q1_1_teacher_support_level">
+<input type="hidden" name="q1_1_teacher_support_cat" id="q1_1_teacher_support_cat">
+<input type="hidden" name="q1_1_teacher_support_locked_at" id="q1_1_teacher_support_locked_at">
+<input type="hidden" name="q1_1_question_started_at" id="q1_1_question_started_at">
+<input type="hidden" name="q1_1_first_view_seconds" id="q1_1_first_view_seconds">
+<input type="hidden" name="q1_1_question_ended_at" id="q1_1_question_ended_at">
+<input type="hidden" name="q1_1_question_seconds" id="q1_1_question_seconds">
+<input type="hidden" name="q1_1_question_visits" id="q1_1_question_visits">
+<input type="hidden" name="q1_1_time_to_first_attempt_seconds" id="q1_1_time_to_first_attempt_seconds">
+<input type="hidden" name="q1_1_time_to_correct_seconds" id="q1_1_time_to_correct_seconds">
+<input type="hidden" name="q1_1_time_after_correct_seconds" id="q1_1_time_after_correct_seconds">
+<input type="hidden" name="q1_1_attempt_timing_history" id="q1_1_attempt_timing_history">
+<input type="hidden" name="q1_1_time_between_attempts" id="q1_1_time_between_attempts">
+<input type="hidden" name="q1_1_average_seconds_per_attempt" id="q1_1_average_seconds_per_attempt">
+<input type="hidden" name="q1_1_last_interaction_seconds" id="q1_1_last_interaction_seconds">
+<input type="hidden" name="q1_1_navigation_sequence" id="q1_1_navigation_sequence">
+<input type="hidden" name="q1_1_self_correction_count" id="q1_1_self_correction_count">
+<input type="hidden" name="q1_1_self_correction_index" id="q1_1_self_correction_index">
+<input type="hidden" name="q1_1_self_correction_history" id="q1_1_self_correction_history">
+<input type="hidden" name="q1_1_correct" id="q1_1_correct">
+<input type="hidden" name="q2_1_strand" id="q2_1_strand">
+<input type="hidden" name="q2_1_prompt" id="q2_1_prompt">
+<input type="hidden" name="q2_1_visual" id="q2_1_visual">
+<input type="hidden" name="q2_1_correct_answer" id="q2_1_correct_answer">
+<input type="hidden" name="q2_1_student_answer" id="q2_1_student_answer">
+<input type="hidden" name="q2_1_first_checked_answer" id="q2_1_first_checked_answer">
+<input type="hidden" name="q2_1_attempt_count" id="q2_1_attempt_count">
+<input type="hidden" name="q2_1_attempt_index" id="q2_1_attempt_index">
+<input type="hidden" name="q2_1_attempt_history" id="q2_1_attempt_history">
+<input type="hidden" name="q2_1_correct_after_attempt" id="q2_1_correct_after_attempt">
+<input type="hidden" name="q2_1_teacher_support_level" id="q2_1_teacher_support_level">
+<input type="hidden" name="q2_1_teacher_support_cat" id="q2_1_teacher_support_cat">
+<input type="hidden" name="q2_1_teacher_support_locked_at" id="q2_1_teacher_support_locked_at">
+<input type="hidden" name="q2_1_question_started_at" id="q2_1_question_started_at">
+<input type="hidden" name="q2_1_first_view_seconds" id="q2_1_first_view_seconds">
+<input type="hidden" name="q2_1_question_ended_at" id="q2_1_question_ended_at">
+<input type="hidden" name="q2_1_question_seconds" id="q2_1_question_seconds">
+<input type="hidden" name="q2_1_question_visits" id="q2_1_question_visits">
+<input type="hidden" name="q2_1_time_to_first_attempt_seconds" id="q2_1_time_to_first_attempt_seconds">
+<input type="hidden" name="q2_1_time_to_correct_seconds" id="q2_1_time_to_correct_seconds">
+<input type="hidden" name="q2_1_time_after_correct_seconds" id="q2_1_time_after_correct_seconds">
+<input type="hidden" name="q2_1_attempt_timing_history" id="q2_1_attempt_timing_history">
+<input type="hidden" name="q2_1_time_between_attempts" id="q2_1_time_between_attempts">
+<input type="hidden" name="q2_1_average_seconds_per_attempt" id="q2_1_average_seconds_per_attempt">
+<input type="hidden" name="q2_1_last_interaction_seconds" id="q2_1_last_interaction_seconds">
+<input type="hidden" name="q2_1_navigation_sequence" id="q2_1_navigation_sequence">
+<input type="hidden" name="q2_1_self_correction_count" id="q2_1_self_correction_count">
+<input type="hidden" name="q2_1_self_correction_index" id="q2_1_self_correction_index">
+<input type="hidden" name="q2_1_self_correction_history" id="q2_1_self_correction_history">
+<input type="hidden" name="q2_1_correct" id="q2_1_correct">
+<input type="hidden" name="q3_1_strand" id="q3_1_strand">
+<input type="hidden" name="q3_1_prompt" id="q3_1_prompt">
+<input type="hidden" name="q3_1_visual" id="q3_1_visual">
+<input type="hidden" name="q3_1_correct_answer" id="q3_1_correct_answer">
+<input type="hidden" name="q3_1_student_answer" id="q3_1_student_answer">
+<input type="hidden" name="q3_1_first_checked_answer" id="q3_1_first_checked_answer">
+<input type="hidden" name="q3_1_attempt_count" id="q3_1_attempt_count">
+<input type="hidden" name="q3_1_attempt_index" id="q3_1_attempt_index">
+<input type="hidden" name="q3_1_attempt_history" id="q3_1_attempt_history">
+<input type="hidden" name="q3_1_correct_after_attempt" id="q3_1_correct_after_attempt">
+<input type="hidden" name="q3_1_teacher_support_level" id="q3_1_teacher_support_level">
+<input type="hidden" name="q3_1_teacher_support_cat" id="q3_1_teacher_support_cat">
+<input type="hidden" name="q3_1_teacher_support_locked_at" id="q3_1_teacher_support_locked_at">
+<input type="hidden" name="q3_1_question_started_at" id="q3_1_question_started_at">
+<input type="hidden" name="q3_1_first_view_seconds" id="q3_1_first_view_seconds">
+<input type="hidden" name="q3_1_question_ended_at" id="q3_1_question_ended_at">
+<input type="hidden" name="q3_1_question_seconds" id="q3_1_question_seconds">
+<input type="hidden" name="q3_1_question_visits" id="q3_1_question_visits">
+<input type="hidden" name="q3_1_time_to_first_attempt_seconds" id="q3_1_time_to_first_attempt_seconds">
+<input type="hidden" name="q3_1_time_to_correct_seconds" id="q3_1_time_to_correct_seconds">
+<input type="hidden" name="q3_1_time_after_correct_seconds" id="q3_1_time_after_correct_seconds">
+<input type="hidden" name="q3_1_attempt_timing_history" id="q3_1_attempt_timing_history">
+<input type="hidden" name="q3_1_time_between_attempts" id="q3_1_time_between_attempts">
+<input type="hidden" name="q3_1_average_seconds_per_attempt" id="q3_1_average_seconds_per_attempt">
+<input type="hidden" name="q3_1_last_interaction_seconds" id="q3_1_last_interaction_seconds">
+<input type="hidden" name="q3_1_navigation_sequence" id="q3_1_navigation_sequence">
+<input type="hidden" name="q3_1_self_correction_count" id="q3_1_self_correction_count">
+<input type="hidden" name="q3_1_self_correction_index" id="q3_1_self_correction_index">
+<input type="hidden" name="q3_1_self_correction_history" id="q3_1_self_correction_history">
+<input type="hidden" name="q3_1_correct" id="q3_1_correct">
+<input type="hidden" name="q4_1_strand" id="q4_1_strand">
+<input type="hidden" name="q4_1_prompt" id="q4_1_prompt">
+<input type="hidden" name="q4_1_visual" id="q4_1_visual">
+<input type="hidden" name="q4_1_correct_answer" id="q4_1_correct_answer">
+<input type="hidden" name="q4_1_student_answer" id="q4_1_student_answer">
+<input type="hidden" name="q4_1_first_checked_answer" id="q4_1_first_checked_answer">
+<input type="hidden" name="q4_1_attempt_count" id="q4_1_attempt_count">
+<input type="hidden" name="q4_1_attempt_index" id="q4_1_attempt_index">
+<input type="hidden" name="q4_1_attempt_history" id="q4_1_attempt_history">
+<input type="hidden" name="q4_1_correct_after_attempt" id="q4_1_correct_after_attempt">
+<input type="hidden" name="q4_1_teacher_support_level" id="q4_1_teacher_support_level">
+<input type="hidden" name="q4_1_teacher_support_cat" id="q4_1_teacher_support_cat">
+<input type="hidden" name="q4_1_teacher_support_locked_at" id="q4_1_teacher_support_locked_at">
+<input type="hidden" name="q4_1_question_started_at" id="q4_1_question_started_at">
+<input type="hidden" name="q4_1_first_view_seconds" id="q4_1_first_view_seconds">
+<input type="hidden" name="q4_1_question_ended_at" id="q4_1_question_ended_at">
+<input type="hidden" name="q4_1_question_seconds" id="q4_1_question_seconds">
+<input type="hidden" name="q4_1_question_visits" id="q4_1_question_visits">
+<input type="hidden" name="q4_1_time_to_first_attempt_seconds" id="q4_1_time_to_first_attempt_seconds">
+<input type="hidden" name="q4_1_time_to_correct_seconds" id="q4_1_time_to_correct_seconds">
+<input type="hidden" name="q4_1_time_after_correct_seconds" id="q4_1_time_after_correct_seconds">
+<input type="hidden" name="q4_1_attempt_timing_history" id="q4_1_attempt_timing_history">
+<input type="hidden" name="q4_1_time_between_attempts" id="q4_1_time_between_attempts">
+<input type="hidden" name="q4_1_average_seconds_per_attempt" id="q4_1_average_seconds_per_attempt">
+<input type="hidden" name="q4_1_last_interaction_seconds" id="q4_1_last_interaction_seconds">
+<input type="hidden" name="q4_1_navigation_sequence" id="q4_1_navigation_sequence">
+<input type="hidden" name="q4_1_self_correction_count" id="q4_1_self_correction_count">
+<input type="hidden" name="q4_1_self_correction_index" id="q4_1_self_correction_index">
+<input type="hidden" name="q4_1_self_correction_history" id="q4_1_self_correction_history">
+<input type="hidden" name="q4_1_correct" id="q4_1_correct">
+<input type="hidden" name="q5_1_strand" id="q5_1_strand">
+<input type="hidden" name="q5_1_prompt" id="q5_1_prompt">
+<input type="hidden" name="q5_1_visual" id="q5_1_visual">
+<input type="hidden" name="q5_1_correct_answer" id="q5_1_correct_answer">
+<input type="hidden" name="q5_1_student_answer" id="q5_1_student_answer">
+<input type="hidden" name="q5_1_first_checked_answer" id="q5_1_first_checked_answer">
+<input type="hidden" name="q5_1_attempt_count" id="q5_1_attempt_count">
+<input type="hidden" name="q5_1_attempt_index" id="q5_1_attempt_index">
+<input type="hidden" name="q5_1_attempt_history" id="q5_1_attempt_history">
+<input type="hidden" name="q5_1_correct_after_attempt" id="q5_1_correct_after_attempt">
+<input type="hidden" name="q5_1_teacher_support_level" id="q5_1_teacher_support_level">
+<input type="hidden" name="q5_1_teacher_support_cat" id="q5_1_teacher_support_cat">
+<input type="hidden" name="q5_1_teacher_support_locked_at" id="q5_1_teacher_support_locked_at">
+<input type="hidden" name="q5_1_question_started_at" id="q5_1_question_started_at">
+<input type="hidden" name="q5_1_first_view_seconds" id="q5_1_first_view_seconds">
+<input type="hidden" name="q5_1_question_ended_at" id="q5_1_question_ended_at">
+<input type="hidden" name="q5_1_question_seconds" id="q5_1_question_seconds">
+<input type="hidden" name="q5_1_question_visits" id="q5_1_question_visits">
+<input type="hidden" name="q5_1_time_to_first_attempt_seconds" id="q5_1_time_to_first_attempt_seconds">
+<input type="hidden" name="q5_1_time_to_correct_seconds" id="q5_1_time_to_correct_seconds">
+<input type="hidden" name="q5_1_time_after_correct_seconds" id="q5_1_time_after_correct_seconds">
+<input type="hidden" name="q5_1_attempt_timing_history" id="q5_1_attempt_timing_history">
+<input type="hidden" name="q5_1_time_between_attempts" id="q5_1_time_between_attempts">
+<input type="hidden" name="q5_1_average_seconds_per_attempt" id="q5_1_average_seconds_per_attempt">
+<input type="hidden" name="q5_1_last_interaction_seconds" id="q5_1_last_interaction_seconds">
+<input type="hidden" name="q5_1_navigation_sequence" id="q5_1_navigation_sequence">
+<input type="hidden" name="q5_1_self_correction_count" id="q5_1_self_correction_count">
+<input type="hidden" name="q5_1_self_correction_index" id="q5_1_self_correction_index">
+<input type="hidden" name="q5_1_self_correction_history" id="q5_1_self_correction_history">
+<input type="hidden" name="q5_1_correct" id="q5_1_correct">
+<input type="hidden" name="q6_1_strand" id="q6_1_strand">
+<input type="hidden" name="q6_1_prompt" id="q6_1_prompt">
+<input type="hidden" name="q6_1_visual" id="q6_1_visual">
+<input type="hidden" name="q6_1_correct_answer" id="q6_1_correct_answer">
+<input type="hidden" name="q6_1_student_answer" id="q6_1_student_answer">
+<input type="hidden" name="q6_1_first_checked_answer" id="q6_1_first_checked_answer">
+<input type="hidden" name="q6_1_attempt_count" id="q6_1_attempt_count">
+<input type="hidden" name="q6_1_attempt_index" id="q6_1_attempt_index">
+<input type="hidden" name="q6_1_attempt_history" id="q6_1_attempt_history">
+<input type="hidden" name="q6_1_correct_after_attempt" id="q6_1_correct_after_attempt">
+<input type="hidden" name="q6_1_teacher_support_level" id="q6_1_teacher_support_level">
+<input type="hidden" name="q6_1_teacher_support_cat" id="q6_1_teacher_support_cat">
+<input type="hidden" name="q6_1_teacher_support_locked_at" id="q6_1_teacher_support_locked_at">
+<input type="hidden" name="q6_1_question_started_at" id="q6_1_question_started_at">
+<input type="hidden" name="q6_1_first_view_seconds" id="q6_1_first_view_seconds">
+<input type="hidden" name="q6_1_question_ended_at" id="q6_1_question_ended_at">
+<input type="hidden" name="q6_1_question_seconds" id="q6_1_question_seconds">
+<input type="hidden" name="q6_1_question_visits" id="q6_1_question_visits">
+<input type="hidden" name="q6_1_time_to_first_attempt_seconds" id="q6_1_time_to_first_attempt_seconds">
+<input type="hidden" name="q6_1_time_to_correct_seconds" id="q6_1_time_to_correct_seconds">
+<input type="hidden" name="q6_1_time_after_correct_seconds" id="q6_1_time_after_correct_seconds">
+<input type="hidden" name="q6_1_attempt_timing_history" id="q6_1_attempt_timing_history">
+<input type="hidden" name="q6_1_time_between_attempts" id="q6_1_time_between_attempts">
+<input type="hidden" name="q6_1_average_seconds_per_attempt" id="q6_1_average_seconds_per_attempt">
+<input type="hidden" name="q6_1_last_interaction_seconds" id="q6_1_last_interaction_seconds">
+<input type="hidden" name="q6_1_navigation_sequence" id="q6_1_navigation_sequence">
+<input type="hidden" name="q6_1_self_correction_count" id="q6_1_self_correction_count">
+<input type="hidden" name="q6_1_self_correction_index" id="q6_1_self_correction_index">
+<input type="hidden" name="q6_1_self_correction_history" id="q6_1_self_correction_history">
+<input type="hidden" name="q6_1_correct" id="q6_1_correct">
+<input type="hidden" name="q7_1_strand" id="q7_1_strand">
+<input type="hidden" name="q7_1_prompt" id="q7_1_prompt">
+<input type="hidden" name="q7_1_visual" id="q7_1_visual">
+<input type="hidden" name="q7_1_correct_answer" id="q7_1_correct_answer">
+<input type="hidden" name="q7_1_student_answer" id="q7_1_student_answer">
+<input type="hidden" name="q7_1_first_checked_answer" id="q7_1_first_checked_answer">
+<input type="hidden" name="q7_1_attempt_count" id="q7_1_attempt_count">
+<input type="hidden" name="q7_1_attempt_index" id="q7_1_attempt_index">
+<input type="hidden" name="q7_1_attempt_history" id="q7_1_attempt_history">
+<input type="hidden" name="q7_1_correct_after_attempt" id="q7_1_correct_after_attempt">
+<input type="hidden" name="q7_1_teacher_support_level" id="q7_1_teacher_support_level">
+<input type="hidden" name="q7_1_teacher_support_cat" id="q7_1_teacher_support_cat">
+<input type="hidden" name="q7_1_teacher_support_locked_at" id="q7_1_teacher_support_locked_at">
+<input type="hidden" name="q7_1_question_started_at" id="q7_1_question_started_at">
+<input type="hidden" name="q7_1_first_view_seconds" id="q7_1_first_view_seconds">
+<input type="hidden" name="q7_1_question_ended_at" id="q7_1_question_ended_at">
+<input type="hidden" name="q7_1_question_seconds" id="q7_1_question_seconds">
+<input type="hidden" name="q7_1_question_visits" id="q7_1_question_visits">
+<input type="hidden" name="q7_1_time_to_first_attempt_seconds" id="q7_1_time_to_first_attempt_seconds">
+<input type="hidden" name="q7_1_time_to_correct_seconds" id="q7_1_time_to_correct_seconds">
+<input type="hidden" name="q7_1_time_after_correct_seconds" id="q7_1_time_after_correct_seconds">
+<input type="hidden" name="q7_1_attempt_timing_history" id="q7_1_attempt_timing_history">
+<input type="hidden" name="q7_1_time_between_attempts" id="q7_1_time_between_attempts">
+<input type="hidden" name="q7_1_average_seconds_per_attempt" id="q7_1_average_seconds_per_attempt">
+<input type="hidden" name="q7_1_last_interaction_seconds" id="q7_1_last_interaction_seconds">
+<input type="hidden" name="q7_1_navigation_sequence" id="q7_1_navigation_sequence">
+<input type="hidden" name="q7_1_self_correction_count" id="q7_1_self_correction_count">
+<input type="hidden" name="q7_1_self_correction_index" id="q7_1_self_correction_index">
+<input type="hidden" name="q7_1_self_correction_history" id="q7_1_self_correction_history">
+<input type="hidden" name="q7_1_correct" id="q7_1_correct">
+<input type="hidden" name="q8_1_strand" id="q8_1_strand">
+<input type="hidden" name="q8_1_prompt" id="q8_1_prompt">
+<input type="hidden" name="q8_1_visual" id="q8_1_visual">
+<input type="hidden" name="q8_1_correct_answer" id="q8_1_correct_answer">
+<input type="hidden" name="q8_1_student_answer" id="q8_1_student_answer">
+<input type="hidden" name="q8_1_first_checked_answer" id="q8_1_first_checked_answer">
+<input type="hidden" name="q8_1_attempt_count" id="q8_1_attempt_count">
+<input type="hidden" name="q8_1_attempt_index" id="q8_1_attempt_index">
+<input type="hidden" name="q8_1_attempt_history" id="q8_1_attempt_history">
+<input type="hidden" name="q8_1_correct_after_attempt" id="q8_1_correct_after_attempt">
+<input type="hidden" name="q8_1_teacher_support_level" id="q8_1_teacher_support_level">
+<input type="hidden" name="q8_1_teacher_support_cat" id="q8_1_teacher_support_cat">
+<input type="hidden" name="q8_1_teacher_support_locked_at" id="q8_1_teacher_support_locked_at">
+<input type="hidden" name="q8_1_question_started_at" id="q8_1_question_started_at">
+<input type="hidden" name="q8_1_first_view_seconds" id="q8_1_first_view_seconds">
+<input type="hidden" name="q8_1_question_ended_at" id="q8_1_question_ended_at">
+<input type="hidden" name="q8_1_question_seconds" id="q8_1_question_seconds">
+<input type="hidden" name="q8_1_question_visits" id="q8_1_question_visits">
+<input type="hidden" name="q8_1_time_to_first_attempt_seconds" id="q8_1_time_to_first_attempt_seconds">
+<input type="hidden" name="q8_1_time_to_correct_seconds" id="q8_1_time_to_correct_seconds">
+<input type="hidden" name="q8_1_time_after_correct_seconds" id="q8_1_time_after_correct_seconds">
+<input type="hidden" name="q8_1_attempt_timing_history" id="q8_1_attempt_timing_history">
+<input type="hidden" name="q8_1_time_between_attempts" id="q8_1_time_between_attempts">
+<input type="hidden" name="q8_1_average_seconds_per_attempt" id="q8_1_average_seconds_per_attempt">
+<input type="hidden" name="q8_1_last_interaction_seconds" id="q8_1_last_interaction_seconds">
+<input type="hidden" name="q8_1_navigation_sequence" id="q8_1_navigation_sequence">
+<input type="hidden" name="q8_1_self_correction_count" id="q8_1_self_correction_count">
+<input type="hidden" name="q8_1_self_correction_index" id="q8_1_self_correction_index">
+<input type="hidden" name="q8_1_self_correction_history" id="q8_1_self_correction_history">
+<input type="hidden" name="q8_1_correct" id="q8_1_correct">
+<input type="hidden" name="q9_1_strand" id="q9_1_strand">
+<input type="hidden" name="q9_1_prompt" id="q9_1_prompt">
+<input type="hidden" name="q9_1_visual" id="q9_1_visual">
+<input type="hidden" name="q9_1_correct_answer" id="q9_1_correct_answer">
+<input type="hidden" name="q9_1_student_answer" id="q9_1_student_answer">
+<input type="hidden" name="q9_1_first_checked_answer" id="q9_1_first_checked_answer">
+<input type="hidden" name="q9_1_attempt_count" id="q9_1_attempt_count">
+<input type="hidden" name="q9_1_attempt_index" id="q9_1_attempt_index">
+<input type="hidden" name="q9_1_attempt_history" id="q9_1_attempt_history">
+<input type="hidden" name="q9_1_correct_after_attempt" id="q9_1_correct_after_attempt">
+<input type="hidden" name="q9_1_teacher_support_level" id="q9_1_teacher_support_level">
+<input type="hidden" name="q9_1_teacher_support_cat" id="q9_1_teacher_support_cat">
+<input type="hidden" name="q9_1_teacher_support_locked_at" id="q9_1_teacher_support_locked_at">
+<input type="hidden" name="q9_1_question_started_at" id="q9_1_question_started_at">
+<input type="hidden" name="q9_1_first_view_seconds" id="q9_1_first_view_seconds">
+<input type="hidden" name="q9_1_question_ended_at" id="q9_1_question_ended_at">
+<input type="hidden" name="q9_1_question_seconds" id="q9_1_question_seconds">
+<input type="hidden" name="q9_1_question_visits" id="q9_1_question_visits">
+<input type="hidden" name="q9_1_time_to_first_attempt_seconds" id="q9_1_time_to_first_attempt_seconds">
+<input type="hidden" name="q9_1_time_to_correct_seconds" id="q9_1_time_to_correct_seconds">
+<input type="hidden" name="q9_1_time_after_correct_seconds" id="q9_1_time_after_correct_seconds">
+<input type="hidden" name="q9_1_attempt_timing_history" id="q9_1_attempt_timing_history">
+<input type="hidden" name="q9_1_time_between_attempts" id="q9_1_time_between_attempts">
+<input type="hidden" name="q9_1_average_seconds_per_attempt" id="q9_1_average_seconds_per_attempt">
+<input type="hidden" name="q9_1_last_interaction_seconds" id="q9_1_last_interaction_seconds">
+<input type="hidden" name="q9_1_navigation_sequence" id="q9_1_navigation_sequence">
+<input type="hidden" name="q9_1_self_correction_count" id="q9_1_self_correction_count">
+<input type="hidden" name="q9_1_self_correction_index" id="q9_1_self_correction_index">
+<input type="hidden" name="q9_1_self_correction_history" id="q9_1_self_correction_history">
+<input type="hidden" name="q9_1_correct" id="q9_1_correct">
+<input type="hidden" name="q10_1_strand" id="q10_1_strand">
+<input type="hidden" name="q10_1_prompt" id="q10_1_prompt">
+<input type="hidden" name="q10_1_visual" id="q10_1_visual">
+<input type="hidden" name="q10_1_correct_answer" id="q10_1_correct_answer">
+<input type="hidden" name="q10_1_student_answer" id="q10_1_student_answer">
+<input type="hidden" name="q10_1_first_checked_answer" id="q10_1_first_checked_answer">
+<input type="hidden" name="q10_1_attempt_count" id="q10_1_attempt_count">
+<input type="hidden" name="q10_1_attempt_index" id="q10_1_attempt_index">
+<input type="hidden" name="q10_1_attempt_history" id="q10_1_attempt_history">
+<input type="hidden" name="q10_1_correct_after_attempt" id="q10_1_correct_after_attempt">
+<input type="hidden" name="q10_1_teacher_support_level" id="q10_1_teacher_support_level">
+<input type="hidden" name="q10_1_teacher_support_cat" id="q10_1_teacher_support_cat">
+<input type="hidden" name="q10_1_teacher_support_locked_at" id="q10_1_teacher_support_locked_at">
+<input type="hidden" name="q10_1_question_started_at" id="q10_1_question_started_at">
+<input type="hidden" name="q10_1_first_view_seconds" id="q10_1_first_view_seconds">
+<input type="hidden" name="q10_1_question_ended_at" id="q10_1_question_ended_at">
+<input type="hidden" name="q10_1_question_seconds" id="q10_1_question_seconds">
+<input type="hidden" name="q10_1_question_visits" id="q10_1_question_visits">
+<input type="hidden" name="q10_1_time_to_first_attempt_seconds" id="q10_1_time_to_first_attempt_seconds">
+<input type="hidden" name="q10_1_time_to_correct_seconds" id="q10_1_time_to_correct_seconds">
+<input type="hidden" name="q10_1_time_after_correct_seconds" id="q10_1_time_after_correct_seconds">
+<input type="hidden" name="q10_1_attempt_timing_history" id="q10_1_attempt_timing_history">
+<input type="hidden" name="q10_1_time_between_attempts" id="q10_1_time_between_attempts">
+<input type="hidden" name="q10_1_average_seconds_per_attempt" id="q10_1_average_seconds_per_attempt">
+<input type="hidden" name="q10_1_last_interaction_seconds" id="q10_1_last_interaction_seconds">
+<input type="hidden" name="q10_1_navigation_sequence" id="q10_1_navigation_sequence">
+<input type="hidden" name="q10_1_self_correction_count" id="q10_1_self_correction_count">
+<input type="hidden" name="q10_1_self_correction_index" id="q10_1_self_correction_index">
+<input type="hidden" name="q10_1_self_correction_history" id="q10_1_self_correction_history">
+<input type="hidden" name="q10_1_correct" id="q10_1_correct">
+<input type="hidden" name="q11_1_strand" id="q11_1_strand">
+<input type="hidden" name="q11_1_prompt" id="q11_1_prompt">
+<input type="hidden" name="q11_1_visual" id="q11_1_visual">
+<input type="hidden" name="q11_1_correct_answer" id="q11_1_correct_answer">
+<input type="hidden" name="q11_1_student_answer" id="q11_1_student_answer">
+<input type="hidden" name="q11_1_first_checked_answer" id="q11_1_first_checked_answer">
+<input type="hidden" name="q11_1_attempt_count" id="q11_1_attempt_count">
+<input type="hidden" name="q11_1_attempt_index" id="q11_1_attempt_index">
+<input type="hidden" name="q11_1_attempt_history" id="q11_1_attempt_history">
+<input type="hidden" name="q11_1_correct_after_attempt" id="q11_1_correct_after_attempt">
+<input type="hidden" name="q11_1_teacher_support_level" id="q11_1_teacher_support_level">
+<input type="hidden" name="q11_1_teacher_support_cat" id="q11_1_teacher_support_cat">
+<input type="hidden" name="q11_1_teacher_support_locked_at" id="q11_1_teacher_support_locked_at">
+<input type="hidden" name="q11_1_question_started_at" id="q11_1_question_started_at">
+<input type="hidden" name="q11_1_first_view_seconds" id="q11_1_first_view_seconds">
+<input type="hidden" name="q11_1_question_ended_at" id="q11_1_question_ended_at">
+<input type="hidden" name="q11_1_question_seconds" id="q11_1_question_seconds">
+<input type="hidden" name="q11_1_question_visits" id="q11_1_question_visits">
+<input type="hidden" name="q11_1_time_to_first_attempt_seconds" id="q11_1_time_to_first_attempt_seconds">
+<input type="hidden" name="q11_1_time_to_correct_seconds" id="q11_1_time_to_correct_seconds">
+<input type="hidden" name="q11_1_time_after_correct_seconds" id="q11_1_time_after_correct_seconds">
+<input type="hidden" name="q11_1_attempt_timing_history" id="q11_1_attempt_timing_history">
+<input type="hidden" name="q11_1_time_between_attempts" id="q11_1_time_between_attempts">
+<input type="hidden" name="q11_1_average_seconds_per_attempt" id="q11_1_average_seconds_per_attempt">
+<input type="hidden" name="q11_1_last_interaction_seconds" id="q11_1_last_interaction_seconds">
+<input type="hidden" name="q11_1_navigation_sequence" id="q11_1_navigation_sequence">
+<input type="hidden" name="q11_1_self_correction_count" id="q11_1_self_correction_count">
+<input type="hidden" name="q11_1_self_correction_index" id="q11_1_self_correction_index">
+<input type="hidden" name="q11_1_self_correction_history" id="q11_1_self_correction_history">
+<input type="hidden" name="q11_1_correct" id="q11_1_correct">
+<input type="hidden" name="q12_1_strand" id="q12_1_strand">
+<input type="hidden" name="q12_1_prompt" id="q12_1_prompt">
+<input type="hidden" name="q12_1_visual" id="q12_1_visual">
+<input type="hidden" name="q12_1_correct_answer" id="q12_1_correct_answer">
+<input type="hidden" name="q12_1_student_answer" id="q12_1_student_answer">
+<input type="hidden" name="q12_1_first_checked_answer" id="q12_1_first_checked_answer">
+<input type="hidden" name="q12_1_attempt_count" id="q12_1_attempt_count">
+<input type="hidden" name="q12_1_attempt_index" id="q12_1_attempt_index">
+<input type="hidden" name="q12_1_attempt_history" id="q12_1_attempt_history">
+<input type="hidden" name="q12_1_correct_after_attempt" id="q12_1_correct_after_attempt">
+<input type="hidden" name="q12_1_teacher_support_level" id="q12_1_teacher_support_level">
+<input type="hidden" name="q12_1_teacher_support_cat" id="q12_1_teacher_support_cat">
+<input type="hidden" name="q12_1_teacher_support_locked_at" id="q12_1_teacher_support_locked_at">
+<input type="hidden" name="q12_1_question_started_at" id="q12_1_question_started_at">
+<input type="hidden" name="q12_1_first_view_seconds" id="q12_1_first_view_seconds">
+<input type="hidden" name="q12_1_question_ended_at" id="q12_1_question_ended_at">
+<input type="hidden" name="q12_1_question_seconds" id="q12_1_question_seconds">
+<input type="hidden" name="q12_1_question_visits" id="q12_1_question_visits">
+<input type="hidden" name="q12_1_time_to_first_attempt_seconds" id="q12_1_time_to_first_attempt_seconds">
+<input type="hidden" name="q12_1_time_to_correct_seconds" id="q12_1_time_to_correct_seconds">
+<input type="hidden" name="q12_1_time_after_correct_seconds" id="q12_1_time_after_correct_seconds">
+<input type="hidden" name="q12_1_attempt_timing_history" id="q12_1_attempt_timing_history">
+<input type="hidden" name="q12_1_time_between_attempts" id="q12_1_time_between_attempts">
+<input type="hidden" name="q12_1_average_seconds_per_attempt" id="q12_1_average_seconds_per_attempt">
+<input type="hidden" name="q12_1_last_interaction_seconds" id="q12_1_last_interaction_seconds">
+<input type="hidden" name="q12_1_navigation_sequence" id="q12_1_navigation_sequence">
+<input type="hidden" name="q12_1_self_correction_count" id="q12_1_self_correction_count">
+<input type="hidden" name="q12_1_self_correction_index" id="q12_1_self_correction_index">
+<input type="hidden" name="q12_1_self_correction_history" id="q12_1_self_correction_history">
+<input type="hidden" name="q12_1_correct" id="q12_1_correct">
+<input type="hidden" name="q13_1_strand" id="q13_1_strand">
+<input type="hidden" name="q13_1_prompt" id="q13_1_prompt">
+<input type="hidden" name="q13_1_visual" id="q13_1_visual">
+<input type="hidden" name="q13_1_correct_answer" id="q13_1_correct_answer">
+<input type="hidden" name="q13_1_student_answer" id="q13_1_student_answer">
+<input type="hidden" name="q13_1_first_checked_answer" id="q13_1_first_checked_answer">
+<input type="hidden" name="q13_1_attempt_count" id="q13_1_attempt_count">
+<input type="hidden" name="q13_1_attempt_index" id="q13_1_attempt_index">
+<input type="hidden" name="q13_1_attempt_history" id="q13_1_attempt_history">
+<input type="hidden" name="q13_1_correct_after_attempt" id="q13_1_correct_after_attempt">
+<input type="hidden" name="q13_1_teacher_support_level" id="q13_1_teacher_support_level">
+<input type="hidden" name="q13_1_teacher_support_cat" id="q13_1_teacher_support_cat">
+<input type="hidden" name="q13_1_teacher_support_locked_at" id="q13_1_teacher_support_locked_at">
+<input type="hidden" name="q13_1_question_started_at" id="q13_1_question_started_at">
+<input type="hidden" name="q13_1_first_view_seconds" id="q13_1_first_view_seconds">
+<input type="hidden" name="q13_1_question_ended_at" id="q13_1_question_ended_at">
+<input type="hidden" name="q13_1_question_seconds" id="q13_1_question_seconds">
+<input type="hidden" name="q13_1_question_visits" id="q13_1_question_visits">
+<input type="hidden" name="q13_1_time_to_first_attempt_seconds" id="q13_1_time_to_first_attempt_seconds">
+<input type="hidden" name="q13_1_time_to_correct_seconds" id="q13_1_time_to_correct_seconds">
+<input type="hidden" name="q13_1_time_after_correct_seconds" id="q13_1_time_after_correct_seconds">
+<input type="hidden" name="q13_1_attempt_timing_history" id="q13_1_attempt_timing_history">
+<input type="hidden" name="q13_1_time_between_attempts" id="q13_1_time_between_attempts">
+<input type="hidden" name="q13_1_average_seconds_per_attempt" id="q13_1_average_seconds_per_attempt">
+<input type="hidden" name="q13_1_last_interaction_seconds" id="q13_1_last_interaction_seconds">
+<input type="hidden" name="q13_1_navigation_sequence" id="q13_1_navigation_sequence">
+<input type="hidden" name="q13_1_self_correction_count" id="q13_1_self_correction_count">
+<input type="hidden" name="q13_1_self_correction_index" id="q13_1_self_correction_index">
+<input type="hidden" name="q13_1_self_correction_history" id="q13_1_self_correction_history">
+<input type="hidden" name="q13_1_correct" id="q13_1_correct">
+<input type="hidden" name="q14_1_strand" id="q14_1_strand">
+<input type="hidden" name="q14_1_prompt" id="q14_1_prompt">
+<input type="hidden" name="q14_1_visual" id="q14_1_visual">
+<input type="hidden" name="q14_1_correct_answer" id="q14_1_correct_answer">
+<input type="hidden" name="q14_1_student_answer" id="q14_1_student_answer">
+<input type="hidden" name="q14_1_first_checked_answer" id="q14_1_first_checked_answer">
+<input type="hidden" name="q14_1_attempt_count" id="q14_1_attempt_count">
+<input type="hidden" name="q14_1_attempt_index" id="q14_1_attempt_index">
+<input type="hidden" name="q14_1_attempt_history" id="q14_1_attempt_history">
+<input type="hidden" name="q14_1_correct_after_attempt" id="q14_1_correct_after_attempt">
+<input type="hidden" name="q14_1_teacher_support_level" id="q14_1_teacher_support_level">
+<input type="hidden" name="q14_1_teacher_support_cat" id="q14_1_teacher_support_cat">
+<input type="hidden" name="q14_1_teacher_support_locked_at" id="q14_1_teacher_support_locked_at">
+<input type="hidden" name="q14_1_question_started_at" id="q14_1_question_started_at">
+<input type="hidden" name="q14_1_first_view_seconds" id="q14_1_first_view_seconds">
+<input type="hidden" name="q14_1_question_ended_at" id="q14_1_question_ended_at">
+<input type="hidden" name="q14_1_question_seconds" id="q14_1_question_seconds">
+<input type="hidden" name="q14_1_question_visits" id="q14_1_question_visits">
+<input type="hidden" name="q14_1_time_to_first_attempt_seconds" id="q14_1_time_to_first_attempt_seconds">
+<input type="hidden" name="q14_1_time_to_correct_seconds" id="q14_1_time_to_correct_seconds">
+<input type="hidden" name="q14_1_time_after_correct_seconds" id="q14_1_time_after_correct_seconds">
+<input type="hidden" name="q14_1_attempt_timing_history" id="q14_1_attempt_timing_history">
+<input type="hidden" name="q14_1_time_between_attempts" id="q14_1_time_between_attempts">
+<input type="hidden" name="q14_1_average_seconds_per_attempt" id="q14_1_average_seconds_per_attempt">
+<input type="hidden" name="q14_1_last_interaction_seconds" id="q14_1_last_interaction_seconds">
+<input type="hidden" name="q14_1_navigation_sequence" id="q14_1_navigation_sequence">
+<input type="hidden" name="q14_1_self_correction_count" id="q14_1_self_correction_count">
+<input type="hidden" name="q14_1_self_correction_index" id="q14_1_self_correction_index">
+<input type="hidden" name="q14_1_self_correction_history" id="q14_1_self_correction_history">
+<input type="hidden" name="q14_1_correct" id="q14_1_correct">
+<input type="hidden" name="q15_1_strand" id="q15_1_strand">
+<input type="hidden" name="q15_1_prompt" id="q15_1_prompt">
+<input type="hidden" name="q15_1_visual" id="q15_1_visual">
+<input type="hidden" name="q15_1_correct_answer" id="q15_1_correct_answer">
+<input type="hidden" name="q15_1_student_answer" id="q15_1_student_answer">
+<input type="hidden" name="q15_1_first_checked_answer" id="q15_1_first_checked_answer">
+<input type="hidden" name="q15_1_attempt_count" id="q15_1_attempt_count">
+<input type="hidden" name="q15_1_attempt_index" id="q15_1_attempt_index">
+<input type="hidden" name="q15_1_attempt_history" id="q15_1_attempt_history">
+<input type="hidden" name="q15_1_correct_after_attempt" id="q15_1_correct_after_attempt">
+<input type="hidden" name="q15_1_teacher_support_level" id="q15_1_teacher_support_level">
+<input type="hidden" name="q15_1_teacher_support_cat" id="q15_1_teacher_support_cat">
+<input type="hidden" name="q15_1_teacher_support_locked_at" id="q15_1_teacher_support_locked_at">
+<input type="hidden" name="q15_1_question_started_at" id="q15_1_question_started_at">
+<input type="hidden" name="q15_1_first_view_seconds" id="q15_1_first_view_seconds">
+<input type="hidden" name="q15_1_question_ended_at" id="q15_1_question_ended_at">
+<input type="hidden" name="q15_1_question_seconds" id="q15_1_question_seconds">
+<input type="hidden" name="q15_1_question_visits" id="q15_1_question_visits">
+<input type="hidden" name="q15_1_time_to_first_attempt_seconds" id="q15_1_time_to_first_attempt_seconds">
+<input type="hidden" name="q15_1_time_to_correct_seconds" id="q15_1_time_to_correct_seconds">
+<input type="hidden" name="q15_1_time_after_correct_seconds" id="q15_1_time_after_correct_seconds">
+<input type="hidden" name="q15_1_attempt_timing_history" id="q15_1_attempt_timing_history">
+<input type="hidden" name="q15_1_time_between_attempts" id="q15_1_time_between_attempts">
+<input type="hidden" name="q15_1_average_seconds_per_attempt" id="q15_1_average_seconds_per_attempt">
+<input type="hidden" name="q15_1_last_interaction_seconds" id="q15_1_last_interaction_seconds">
+<input type="hidden" name="q15_1_navigation_sequence" id="q15_1_navigation_sequence">
+<input type="hidden" name="q15_1_self_correction_count" id="q15_1_self_correction_count">
+<input type="hidden" name="q15_1_self_correction_index" id="q15_1_self_correction_index">
+<input type="hidden" name="q15_1_self_correction_history" id="q15_1_self_correction_history">
+<input type="hidden" name="q15_1_correct" id="q15_1_correct">
+<input type="hidden" name="q16_1_strand" id="q16_1_strand">
+<input type="hidden" name="q16_1_prompt" id="q16_1_prompt">
+<input type="hidden" name="q16_1_visual" id="q16_1_visual">
+<input type="hidden" name="q16_1_correct_answer" id="q16_1_correct_answer">
+<input type="hidden" name="q16_1_student_answer" id="q16_1_student_answer">
+<input type="hidden" name="q16_1_first_checked_answer" id="q16_1_first_checked_answer">
+<input type="hidden" name="q16_1_attempt_count" id="q16_1_attempt_count">
+<input type="hidden" name="q16_1_attempt_index" id="q16_1_attempt_index">
+<input type="hidden" name="q16_1_attempt_history" id="q16_1_attempt_history">
+<input type="hidden" name="q16_1_correct_after_attempt" id="q16_1_correct_after_attempt">
+<input type="hidden" name="q16_1_teacher_support_level" id="q16_1_teacher_support_level">
+<input type="hidden" name="q16_1_teacher_support_cat" id="q16_1_teacher_support_cat">
+<input type="hidden" name="q16_1_teacher_support_locked_at" id="q16_1_teacher_support_locked_at">
+<input type="hidden" name="q16_1_question_started_at" id="q16_1_question_started_at">
+<input type="hidden" name="q16_1_first_view_seconds" id="q16_1_first_view_seconds">
+<input type="hidden" name="q16_1_question_ended_at" id="q16_1_question_ended_at">
+<input type="hidden" name="q16_1_question_seconds" id="q16_1_question_seconds">
+<input type="hidden" name="q16_1_question_visits" id="q16_1_question_visits">
+<input type="hidden" name="q16_1_time_to_first_attempt_seconds" id="q16_1_time_to_first_attempt_seconds">
+<input type="hidden" name="q16_1_time_to_correct_seconds" id="q16_1_time_to_correct_seconds">
+<input type="hidden" name="q16_1_time_after_correct_seconds" id="q16_1_time_after_correct_seconds">
+<input type="hidden" name="q16_1_attempt_timing_history" id="q16_1_attempt_timing_history">
+<input type="hidden" name="q16_1_time_between_attempts" id="q16_1_time_between_attempts">
+<input type="hidden" name="q16_1_average_seconds_per_attempt" id="q16_1_average_seconds_per_attempt">
+<input type="hidden" name="q16_1_last_interaction_seconds" id="q16_1_last_interaction_seconds">
+<input type="hidden" name="q16_1_navigation_sequence" id="q16_1_navigation_sequence">
+<input type="hidden" name="q16_1_self_correction_count" id="q16_1_self_correction_count">
+<input type="hidden" name="q16_1_self_correction_index" id="q16_1_self_correction_index">
+<input type="hidden" name="q16_1_self_correction_history" id="q16_1_self_correction_history">
+<input type="hidden" name="q16_1_correct" id="q16_1_correct">
+<input type="hidden" name="q17_1_strand" id="q17_1_strand">
+<input type="hidden" name="q17_1_prompt" id="q17_1_prompt">
+<input type="hidden" name="q17_1_visual" id="q17_1_visual">
+<input type="hidden" name="q17_1_correct_answer" id="q17_1_correct_answer">
+<input type="hidden" name="q17_1_student_answer" id="q17_1_student_answer">
+<input type="hidden" name="q17_1_first_checked_answer" id="q17_1_first_checked_answer">
+<input type="hidden" name="q17_1_attempt_count" id="q17_1_attempt_count">
+<input type="hidden" name="q17_1_attempt_index" id="q17_1_attempt_index">
+<input type="hidden" name="q17_1_attempt_history" id="q17_1_attempt_history">
+<input type="hidden" name="q17_1_correct_after_attempt" id="q17_1_correct_after_attempt">
+<input type="hidden" name="q17_1_teacher_support_level" id="q17_1_teacher_support_level">
+<input type="hidden" name="q17_1_teacher_support_cat" id="q17_1_teacher_support_cat">
+<input type="hidden" name="q17_1_teacher_support_locked_at" id="q17_1_teacher_support_locked_at">
+<input type="hidden" name="q17_1_question_started_at" id="q17_1_question_started_at">
+<input type="hidden" name="q17_1_first_view_seconds" id="q17_1_first_view_seconds">
+<input type="hidden" name="q17_1_question_ended_at" id="q17_1_question_ended_at">
+<input type="hidden" name="q17_1_question_seconds" id="q17_1_question_seconds">
+<input type="hidden" name="q17_1_question_visits" id="q17_1_question_visits">
+<input type="hidden" name="q17_1_time_to_first_attempt_seconds" id="q17_1_time_to_first_attempt_seconds">
+<input type="hidden" name="q17_1_time_to_correct_seconds" id="q17_1_time_to_correct_seconds">
+<input type="hidden" name="q17_1_time_after_correct_seconds" id="q17_1_time_after_correct_seconds">
+<input type="hidden" name="q17_1_attempt_timing_history" id="q17_1_attempt_timing_history">
+<input type="hidden" name="q17_1_time_between_attempts" id="q17_1_time_between_attempts">
+<input type="hidden" name="q17_1_average_seconds_per_attempt" id="q17_1_average_seconds_per_attempt">
+<input type="hidden" name="q17_1_last_interaction_seconds" id="q17_1_last_interaction_seconds">
+<input type="hidden" name="q17_1_navigation_sequence" id="q17_1_navigation_sequence">
+<input type="hidden" name="q17_1_self_correction_count" id="q17_1_self_correction_count">
+<input type="hidden" name="q17_1_self_correction_index" id="q17_1_self_correction_index">
+<input type="hidden" name="q17_1_self_correction_history" id="q17_1_self_correction_history">
+<input type="hidden" name="q17_1_correct" id="q17_1_correct">
+<input type="hidden" name="q18_1_strand" id="q18_1_strand">
+<input type="hidden" name="q18_1_prompt" id="q18_1_prompt">
+<input type="hidden" name="q18_1_visual" id="q18_1_visual">
+<input type="hidden" name="q18_1_correct_answer" id="q18_1_correct_answer">
+<input type="hidden" name="q18_1_student_answer" id="q18_1_student_answer">
+<input type="hidden" name="q18_1_first_checked_answer" id="q18_1_first_checked_answer">
+<input type="hidden" name="q18_1_attempt_count" id="q18_1_attempt_count">
+<input type="hidden" name="q18_1_attempt_index" id="q18_1_attempt_index">
+<input type="hidden" name="q18_1_attempt_history" id="q18_1_attempt_history">
+<input type="hidden" name="q18_1_correct_after_attempt" id="q18_1_correct_after_attempt">
+<input type="hidden" name="q18_1_teacher_support_level" id="q18_1_teacher_support_level">
+<input type="hidden" name="q18_1_teacher_support_cat" id="q18_1_teacher_support_cat">
+<input type="hidden" name="q18_1_teacher_support_locked_at" id="q18_1_teacher_support_locked_at">
+<input type="hidden" name="q18_1_question_started_at" id="q18_1_question_started_at">
+<input type="hidden" name="q18_1_first_view_seconds" id="q18_1_first_view_seconds">
+<input type="hidden" name="q18_1_question_ended_at" id="q18_1_question_ended_at">
+<input type="hidden" name="q18_1_question_seconds" id="q18_1_question_seconds">
+<input type="hidden" name="q18_1_question_visits" id="q18_1_question_visits">
+<input type="hidden" name="q18_1_time_to_first_attempt_seconds" id="q18_1_time_to_first_attempt_seconds">
+<input type="hidden" name="q18_1_time_to_correct_seconds" id="q18_1_time_to_correct_seconds">
+<input type="hidden" name="q18_1_time_after_correct_seconds" id="q18_1_time_after_correct_seconds">
+<input type="hidden" name="q18_1_attempt_timing_history" id="q18_1_attempt_timing_history">
+<input type="hidden" name="q18_1_time_between_attempts" id="q18_1_time_between_attempts">
+<input type="hidden" name="q18_1_average_seconds_per_attempt" id="q18_1_average_seconds_per_attempt">
+<input type="hidden" name="q18_1_last_interaction_seconds" id="q18_1_last_interaction_seconds">
+<input type="hidden" name="q18_1_navigation_sequence" id="q18_1_navigation_sequence">
+<input type="hidden" name="q18_1_self_correction_count" id="q18_1_self_correction_count">
+<input type="hidden" name="q18_1_self_correction_index" id="q18_1_self_correction_index">
+<input type="hidden" name="q18_1_self_correction_history" id="q18_1_self_correction_history">
+<input type="hidden" name="q18_1_correct" id="q18_1_correct">
+<input type="hidden" name="q19_1_strand" id="q19_1_strand">
+<input type="hidden" name="q19_1_prompt" id="q19_1_prompt">
+<input type="hidden" name="q19_1_visual" id="q19_1_visual">
+<input type="hidden" name="q19_1_correct_answer" id="q19_1_correct_answer">
+<input type="hidden" name="q19_1_student_answer" id="q19_1_student_answer">
+<input type="hidden" name="q19_1_first_checked_answer" id="q19_1_first_checked_answer">
+<input type="hidden" name="q19_1_attempt_count" id="q19_1_attempt_count">
+<input type="hidden" name="q19_1_attempt_index" id="q19_1_attempt_index">
+<input type="hidden" name="q19_1_attempt_history" id="q19_1_attempt_history">
+<input type="hidden" name="q19_1_correct_after_attempt" id="q19_1_correct_after_attempt">
+<input type="hidden" name="q19_1_teacher_support_level" id="q19_1_teacher_support_level">
+<input type="hidden" name="q19_1_teacher_support_cat" id="q19_1_teacher_support_cat">
+<input type="hidden" name="q19_1_teacher_support_locked_at" id="q19_1_teacher_support_locked_at">
+<input type="hidden" name="q19_1_question_started_at" id="q19_1_question_started_at">
+<input type="hidden" name="q19_1_first_view_seconds" id="q19_1_first_view_seconds">
+<input type="hidden" name="q19_1_question_ended_at" id="q19_1_question_ended_at">
+<input type="hidden" name="q19_1_question_seconds" id="q19_1_question_seconds">
+<input type="hidden" name="q19_1_question_visits" id="q19_1_question_visits">
+<input type="hidden" name="q19_1_time_to_first_attempt_seconds" id="q19_1_time_to_first_attempt_seconds">
+<input type="hidden" name="q19_1_time_to_correct_seconds" id="q19_1_time_to_correct_seconds">
+<input type="hidden" name="q19_1_time_after_correct_seconds" id="q19_1_time_after_correct_seconds">
+<input type="hidden" name="q19_1_attempt_timing_history" id="q19_1_attempt_timing_history">
+<input type="hidden" name="q19_1_time_between_attempts" id="q19_1_time_between_attempts">
+<input type="hidden" name="q19_1_average_seconds_per_attempt" id="q19_1_average_seconds_per_attempt">
+<input type="hidden" name="q19_1_last_interaction_seconds" id="q19_1_last_interaction_seconds">
+<input type="hidden" name="q19_1_navigation_sequence" id="q19_1_navigation_sequence">
+<input type="hidden" name="q19_1_self_correction_count" id="q19_1_self_correction_count">
+<input type="hidden" name="q19_1_self_correction_index" id="q19_1_self_correction_index">
+<input type="hidden" name="q19_1_self_correction_history" id="q19_1_self_correction_history">
+<input type="hidden" name="q19_1_correct" id="q19_1_correct">
+<input type="hidden" name="q20_1_strand" id="q20_1_strand">
+<input type="hidden" name="q20_1_prompt" id="q20_1_prompt">
+<input type="hidden" name="q20_1_visual" id="q20_1_visual">
+<input type="hidden" name="q20_1_correct_answer" id="q20_1_correct_answer">
+<input type="hidden" name="q20_1_student_answer" id="q20_1_student_answer">
+<input type="hidden" name="q20_1_first_checked_answer" id="q20_1_first_checked_answer">
+<input type="hidden" name="q20_1_attempt_count" id="q20_1_attempt_count">
+<input type="hidden" name="q20_1_attempt_index" id="q20_1_attempt_index">
+<input type="hidden" name="q20_1_attempt_history" id="q20_1_attempt_history">
+<input type="hidden" name="q20_1_correct_after_attempt" id="q20_1_correct_after_attempt">
+<input type="hidden" name="q20_1_teacher_support_level" id="q20_1_teacher_support_level">
+<input type="hidden" name="q20_1_teacher_support_cat" id="q20_1_teacher_support_cat">
+<input type="hidden" name="q20_1_teacher_support_locked_at" id="q20_1_teacher_support_locked_at">
+<input type="hidden" name="q20_1_question_started_at" id="q20_1_question_started_at">
+<input type="hidden" name="q20_1_first_view_seconds" id="q20_1_first_view_seconds">
+<input type="hidden" name="q20_1_question_ended_at" id="q20_1_question_ended_at">
+<input type="hidden" name="q20_1_question_seconds" id="q20_1_question_seconds">
+<input type="hidden" name="q20_1_question_visits" id="q20_1_question_visits">
+<input type="hidden" name="q20_1_time_to_first_attempt_seconds" id="q20_1_time_to_first_attempt_seconds">
+<input type="hidden" name="q20_1_time_to_correct_seconds" id="q20_1_time_to_correct_seconds">
+<input type="hidden" name="q20_1_time_after_correct_seconds" id="q20_1_time_after_correct_seconds">
+<input type="hidden" name="q20_1_attempt_timing_history" id="q20_1_attempt_timing_history">
+<input type="hidden" name="q20_1_time_between_attempts" id="q20_1_time_between_attempts">
+<input type="hidden" name="q20_1_average_seconds_per_attempt" id="q20_1_average_seconds_per_attempt">
+<input type="hidden" name="q20_1_last_interaction_seconds" id="q20_1_last_interaction_seconds">
+<input type="hidden" name="q20_1_navigation_sequence" id="q20_1_navigation_sequence">
+<input type="hidden" name="q20_1_self_correction_count" id="q20_1_self_correction_count">
+<input type="hidden" name="q20_1_self_correction_index" id="q20_1_self_correction_index">
+<input type="hidden" name="q20_1_self_correction_history" id="q20_1_self_correction_history">
+<input type="hidden" name="q20_1_correct" id="q20_1_correct">
+<input type="hidden" name="q21_1_strand" id="q21_1_strand">
+<input type="hidden" name="q21_1_prompt" id="q21_1_prompt">
+<input type="hidden" name="q21_1_visual" id="q21_1_visual">
+<input type="hidden" name="q21_1_correct_answer" id="q21_1_correct_answer">
+<input type="hidden" name="q21_1_student_answer" id="q21_1_student_answer">
+<input type="hidden" name="q21_1_first_checked_answer" id="q21_1_first_checked_answer">
+<input type="hidden" name="q21_1_attempt_count" id="q21_1_attempt_count">
+<input type="hidden" name="q21_1_attempt_index" id="q21_1_attempt_index">
+<input type="hidden" name="q21_1_attempt_history" id="q21_1_attempt_history">
+<input type="hidden" name="q21_1_correct_after_attempt" id="q21_1_correct_after_attempt">
+<input type="hidden" name="q21_1_teacher_support_level" id="q21_1_teacher_support_level">
+<input type="hidden" name="q21_1_teacher_support_cat" id="q21_1_teacher_support_cat">
+<input type="hidden" name="q21_1_teacher_support_locked_at" id="q21_1_teacher_support_locked_at">
+<input type="hidden" name="q21_1_question_started_at" id="q21_1_question_started_at">
+<input type="hidden" name="q21_1_first_view_seconds" id="q21_1_first_view_seconds">
+<input type="hidden" name="q21_1_question_ended_at" id="q21_1_question_ended_at">
+<input type="hidden" name="q21_1_question_seconds" id="q21_1_question_seconds">
+<input type="hidden" name="q21_1_question_visits" id="q21_1_question_visits">
+<input type="hidden" name="q21_1_time_to_first_attempt_seconds" id="q21_1_time_to_first_attempt_seconds">
+<input type="hidden" name="q21_1_time_to_correct_seconds" id="q21_1_time_to_correct_seconds">
+<input type="hidden" name="q21_1_time_after_correct_seconds" id="q21_1_time_after_correct_seconds">
+<input type="hidden" name="q21_1_attempt_timing_history" id="q21_1_attempt_timing_history">
+<input type="hidden" name="q21_1_time_between_attempts" id="q21_1_time_between_attempts">
+<input type="hidden" name="q21_1_average_seconds_per_attempt" id="q21_1_average_seconds_per_attempt">
+<input type="hidden" name="q21_1_last_interaction_seconds" id="q21_1_last_interaction_seconds">
+<input type="hidden" name="q21_1_navigation_sequence" id="q21_1_navigation_sequence">
+<input type="hidden" name="q21_1_self_correction_count" id="q21_1_self_correction_count">
+<input type="hidden" name="q21_1_self_correction_index" id="q21_1_self_correction_index">
+<input type="hidden" name="q21_1_self_correction_history" id="q21_1_self_correction_history">
+<input type="hidden" name="q21_1_correct" id="q21_1_correct">
+<input type="hidden" name="q22_1_strand" id="q22_1_strand">
+<input type="hidden" name="q22_1_prompt" id="q22_1_prompt">
+<input type="hidden" name="q22_1_visual" id="q22_1_visual">
+<input type="hidden" name="q22_1_correct_answer" id="q22_1_correct_answer">
+<input type="hidden" name="q22_1_student_answer" id="q22_1_student_answer">
+<input type="hidden" name="q22_1_first_checked_answer" id="q22_1_first_checked_answer">
+<input type="hidden" name="q22_1_attempt_count" id="q22_1_attempt_count">
+<input type="hidden" name="q22_1_attempt_index" id="q22_1_attempt_index">
+<input type="hidden" name="q22_1_attempt_history" id="q22_1_attempt_history">
+<input type="hidden" name="q22_1_correct_after_attempt" id="q22_1_correct_after_attempt">
+<input type="hidden" name="q22_1_teacher_support_level" id="q22_1_teacher_support_level">
+<input type="hidden" name="q22_1_teacher_support_cat" id="q22_1_teacher_support_cat">
+<input type="hidden" name="q22_1_teacher_support_locked_at" id="q22_1_teacher_support_locked_at">
+<input type="hidden" name="q22_1_question_started_at" id="q22_1_question_started_at">
+<input type="hidden" name="q22_1_first_view_seconds" id="q22_1_first_view_seconds">
+<input type="hidden" name="q22_1_question_ended_at" id="q22_1_question_ended_at">
+<input type="hidden" name="q22_1_question_seconds" id="q22_1_question_seconds">
+<input type="hidden" name="q22_1_question_visits" id="q22_1_question_visits">
+<input type="hidden" name="q22_1_time_to_first_attempt_seconds" id="q22_1_time_to_first_attempt_seconds">
+<input type="hidden" name="q22_1_time_to_correct_seconds" id="q22_1_time_to_correct_seconds">
+<input type="hidden" name="q22_1_time_after_correct_seconds" id="q22_1_time_after_correct_seconds">
+<input type="hidden" name="q22_1_attempt_timing_history" id="q22_1_attempt_timing_history">
+<input type="hidden" name="q22_1_time_between_attempts" id="q22_1_time_between_attempts">
+<input type="hidden" name="q22_1_average_seconds_per_attempt" id="q22_1_average_seconds_per_attempt">
+<input type="hidden" name="q22_1_last_interaction_seconds" id="q22_1_last_interaction_seconds">
+<input type="hidden" name="q22_1_navigation_sequence" id="q22_1_navigation_sequence">
+<input type="hidden" name="q22_1_self_correction_count" id="q22_1_self_correction_count">
+<input type="hidden" name="q22_1_self_correction_index" id="q22_1_self_correction_index">
+<input type="hidden" name="q22_1_self_correction_history" id="q22_1_self_correction_history">
+<input type="hidden" name="q22_1_correct" id="q22_1_correct">
+<input type="hidden" name="q23_1_strand" id="q23_1_strand">
+<input type="hidden" name="q23_1_prompt" id="q23_1_prompt">
+<input type="hidden" name="q23_1_visual" id="q23_1_visual">
+<input type="hidden" name="q23_1_correct_answer" id="q23_1_correct_answer">
+<input type="hidden" name="q23_1_student_answer" id="q23_1_student_answer">
+<input type="hidden" name="q23_1_first_checked_answer" id="q23_1_first_checked_answer">
+<input type="hidden" name="q23_1_attempt_count" id="q23_1_attempt_count">
+<input type="hidden" name="q23_1_attempt_index" id="q23_1_attempt_index">
+<input type="hidden" name="q23_1_attempt_history" id="q23_1_attempt_history">
+<input type="hidden" name="q23_1_correct_after_attempt" id="q23_1_correct_after_attempt">
+<input type="hidden" name="q23_1_teacher_support_level" id="q23_1_teacher_support_level">
+<input type="hidden" name="q23_1_teacher_support_cat" id="q23_1_teacher_support_cat">
+<input type="hidden" name="q23_1_teacher_support_locked_at" id="q23_1_teacher_support_locked_at">
+<input type="hidden" name="q23_1_question_started_at" id="q23_1_question_started_at">
+<input type="hidden" name="q23_1_first_view_seconds" id="q23_1_first_view_seconds">
+<input type="hidden" name="q23_1_question_ended_at" id="q23_1_question_ended_at">
+<input type="hidden" name="q23_1_question_seconds" id="q23_1_question_seconds">
+<input type="hidden" name="q23_1_question_visits" id="q23_1_question_visits">
+<input type="hidden" name="q23_1_time_to_first_attempt_seconds" id="q23_1_time_to_first_attempt_seconds">
+<input type="hidden" name="q23_1_time_to_correct_seconds" id="q23_1_time_to_correct_seconds">
+<input type="hidden" name="q23_1_time_after_correct_seconds" id="q23_1_time_after_correct_seconds">
+<input type="hidden" name="q23_1_attempt_timing_history" id="q23_1_attempt_timing_history">
+<input type="hidden" name="q23_1_time_between_attempts" id="q23_1_time_between_attempts">
+<input type="hidden" name="q23_1_average_seconds_per_attempt" id="q23_1_average_seconds_per_attempt">
+<input type="hidden" name="q23_1_last_interaction_seconds" id="q23_1_last_interaction_seconds">
+<input type="hidden" name="q23_1_navigation_sequence" id="q23_1_navigation_sequence">
+<input type="hidden" name="q23_1_self_correction_count" id="q23_1_self_correction_count">
+<input type="hidden" name="q23_1_self_correction_index" id="q23_1_self_correction_index">
+<input type="hidden" name="q23_1_self_correction_history" id="q23_1_self_correction_history">
+<input type="hidden" name="q23_1_correct" id="q23_1_correct">
+<input type="hidden" name="q24_1_strand" id="q24_1_strand">
+<input type="hidden" name="q24_1_prompt" id="q24_1_prompt">
+<input type="hidden" name="q24_1_visual" id="q24_1_visual">
+<input type="hidden" name="q24_1_correct_answer" id="q24_1_correct_answer">
+<input type="hidden" name="q24_1_student_answer" id="q24_1_student_answer">
+<input type="hidden" name="q24_1_first_checked_answer" id="q24_1_first_checked_answer">
+<input type="hidden" name="q24_1_attempt_count" id="q24_1_attempt_count">
+<input type="hidden" name="q24_1_attempt_index" id="q24_1_attempt_index">
+<input type="hidden" name="q24_1_attempt_history" id="q24_1_attempt_history">
+<input type="hidden" name="q24_1_correct_after_attempt" id="q24_1_correct_after_attempt">
+<input type="hidden" name="q24_1_teacher_support_level" id="q24_1_teacher_support_level">
+<input type="hidden" name="q24_1_teacher_support_cat" id="q24_1_teacher_support_cat">
+<input type="hidden" name="q24_1_teacher_support_locked_at" id="q24_1_teacher_support_locked_at">
+<input type="hidden" name="q24_1_question_started_at" id="q24_1_question_started_at">
+<input type="hidden" name="q24_1_first_view_seconds" id="q24_1_first_view_seconds">
+<input type="hidden" name="q24_1_question_ended_at" id="q24_1_question_ended_at">
+<input type="hidden" name="q24_1_question_seconds" id="q24_1_question_seconds">
+<input type="hidden" name="q24_1_question_visits" id="q24_1_question_visits">
+<input type="hidden" name="q24_1_time_to_first_attempt_seconds" id="q24_1_time_to_first_attempt_seconds">
+<input type="hidden" name="q24_1_time_to_correct_seconds" id="q24_1_time_to_correct_seconds">
+<input type="hidden" name="q24_1_time_after_correct_seconds" id="q24_1_time_after_correct_seconds">
+<input type="hidden" name="q24_1_attempt_timing_history" id="q24_1_attempt_timing_history">
+<input type="hidden" name="q24_1_time_between_attempts" id="q24_1_time_between_attempts">
+<input type="hidden" name="q24_1_average_seconds_per_attempt" id="q24_1_average_seconds_per_attempt">
+<input type="hidden" name="q24_1_last_interaction_seconds" id="q24_1_last_interaction_seconds">
+<input type="hidden" name="q24_1_navigation_sequence" id="q24_1_navigation_sequence">
+<input type="hidden" name="q24_1_self_correction_count" id="q24_1_self_correction_count">
+<input type="hidden" name="q24_1_self_correction_index" id="q24_1_self_correction_index">
+<input type="hidden" name="q24_1_self_correction_history" id="q24_1_self_correction_history">
+<input type="hidden" name="q24_1_correct" id="q24_1_correct">
+<input type="hidden" name="q25_1_strand" id="q25_1_strand">
+<input type="hidden" name="q25_1_prompt" id="q25_1_prompt">
+<input type="hidden" name="q25_1_visual" id="q25_1_visual">
+<input type="hidden" name="q25_1_correct_answer" id="q25_1_correct_answer">
+<input type="hidden" name="q25_1_student_answer" id="q25_1_student_answer">
+<input type="hidden" name="q25_1_first_checked_answer" id="q25_1_first_checked_answer">
+<input type="hidden" name="q25_1_attempt_count" id="q25_1_attempt_count">
+<input type="hidden" name="q25_1_attempt_index" id="q25_1_attempt_index">
+<input type="hidden" name="q25_1_attempt_history" id="q25_1_attempt_history">
+<input type="hidden" name="q25_1_correct_after_attempt" id="q25_1_correct_after_attempt">
+<input type="hidden" name="q25_1_teacher_support_level" id="q25_1_teacher_support_level">
+<input type="hidden" name="q25_1_teacher_support_cat" id="q25_1_teacher_support_cat">
+<input type="hidden" name="q25_1_teacher_support_locked_at" id="q25_1_teacher_support_locked_at">
+<input type="hidden" name="q25_1_question_started_at" id="q25_1_question_started_at">
+<input type="hidden" name="q25_1_first_view_seconds" id="q25_1_first_view_seconds">
+<input type="hidden" name="q25_1_question_ended_at" id="q25_1_question_ended_at">
+<input type="hidden" name="q25_1_question_seconds" id="q25_1_question_seconds">
+<input type="hidden" name="q25_1_question_visits" id="q25_1_question_visits">
+<input type="hidden" name="q25_1_time_to_first_attempt_seconds" id="q25_1_time_to_first_attempt_seconds">
+<input type="hidden" name="q25_1_time_to_correct_seconds" id="q25_1_time_to_correct_seconds">
+<input type="hidden" name="q25_1_time_after_correct_seconds" id="q25_1_time_after_correct_seconds">
+<input type="hidden" name="q25_1_attempt_timing_history" id="q25_1_attempt_timing_history">
+<input type="hidden" name="q25_1_time_between_attempts" id="q25_1_time_between_attempts">
+<input type="hidden" name="q25_1_average_seconds_per_attempt" id="q25_1_average_seconds_per_attempt">
+<input type="hidden" name="q25_1_last_interaction_seconds" id="q25_1_last_interaction_seconds">
+<input type="hidden" name="q25_1_navigation_sequence" id="q25_1_navigation_sequence">
+<input type="hidden" name="q25_1_self_correction_count" id="q25_1_self_correction_count">
+<input type="hidden" name="q25_1_self_correction_index" id="q25_1_self_correction_index">
+<input type="hidden" name="q25_1_self_correction_history" id="q25_1_self_correction_history">
+<input type="hidden" name="q25_1_correct" id="q25_1_correct">
+<input type="hidden" name="q26_1_strand" id="q26_1_strand">
+<input type="hidden" name="q26_1_prompt" id="q26_1_prompt">
+<input type="hidden" name="q26_1_visual" id="q26_1_visual">
+<input type="hidden" name="q26_1_correct_answer" id="q26_1_correct_answer">
+<input type="hidden" name="q26_1_student_answer" id="q26_1_student_answer">
+<input type="hidden" name="q26_1_first_checked_answer" id="q26_1_first_checked_answer">
+<input type="hidden" name="q26_1_attempt_count" id="q26_1_attempt_count">
+<input type="hidden" name="q26_1_attempt_index" id="q26_1_attempt_index">
+<input type="hidden" name="q26_1_attempt_history" id="q26_1_attempt_history">
+<input type="hidden" name="q26_1_correct_after_attempt" id="q26_1_correct_after_attempt">
+<input type="hidden" name="q26_1_teacher_support_level" id="q26_1_teacher_support_level">
+<input type="hidden" name="q26_1_teacher_support_cat" id="q26_1_teacher_support_cat">
+<input type="hidden" name="q26_1_teacher_support_locked_at" id="q26_1_teacher_support_locked_at">
+<input type="hidden" name="q26_1_question_started_at" id="q26_1_question_started_at">
+<input type="hidden" name="q26_1_first_view_seconds" id="q26_1_first_view_seconds">
+<input type="hidden" name="q26_1_question_ended_at" id="q26_1_question_ended_at">
+<input type="hidden" name="q26_1_question_seconds" id="q26_1_question_seconds">
+<input type="hidden" name="q26_1_question_visits" id="q26_1_question_visits">
+<input type="hidden" name="q26_1_time_to_first_attempt_seconds" id="q26_1_time_to_first_attempt_seconds">
+<input type="hidden" name="q26_1_time_to_correct_seconds" id="q26_1_time_to_correct_seconds">
+<input type="hidden" name="q26_1_time_after_correct_seconds" id="q26_1_time_after_correct_seconds">
+<input type="hidden" name="q26_1_attempt_timing_history" id="q26_1_attempt_timing_history">
+<input type="hidden" name="q26_1_time_between_attempts" id="q26_1_time_between_attempts">
+<input type="hidden" name="q26_1_average_seconds_per_attempt" id="q26_1_average_seconds_per_attempt">
+<input type="hidden" name="q26_1_last_interaction_seconds" id="q26_1_last_interaction_seconds">
+<input type="hidden" name="q26_1_navigation_sequence" id="q26_1_navigation_sequence">
+<input type="hidden" name="q26_1_self_correction_count" id="q26_1_self_correction_count">
+<input type="hidden" name="q26_1_self_correction_index" id="q26_1_self_correction_index">
+<input type="hidden" name="q26_1_self_correction_history" id="q26_1_self_correction_history">
+<input type="hidden" name="q26_1_correct" id="q26_1_correct">
+<input type="hidden" name="q27_1_strand" id="q27_1_strand">
+<input type="hidden" name="q27_1_prompt" id="q27_1_prompt">
+<input type="hidden" name="q27_1_visual" id="q27_1_visual">
+<input type="hidden" name="q27_1_correct_answer" id="q27_1_correct_answer">
+<input type="hidden" name="q27_1_student_answer" id="q27_1_student_answer">
+<input type="hidden" name="q27_1_first_checked_answer" id="q27_1_first_checked_answer">
+<input type="hidden" name="q27_1_attempt_count" id="q27_1_attempt_count">
+<input type="hidden" name="q27_1_attempt_index" id="q27_1_attempt_index">
+<input type="hidden" name="q27_1_attempt_history" id="q27_1_attempt_history">
+<input type="hidden" name="q27_1_correct_after_attempt" id="q27_1_correct_after_attempt">
+<input type="hidden" name="q27_1_teacher_support_level" id="q27_1_teacher_support_level">
+<input type="hidden" name="q27_1_teacher_support_cat" id="q27_1_teacher_support_cat">
+<input type="hidden" name="q27_1_teacher_support_locked_at" id="q27_1_teacher_support_locked_at">
+<input type="hidden" name="q27_1_question_started_at" id="q27_1_question_started_at">
+<input type="hidden" name="q27_1_first_view_seconds" id="q27_1_first_view_seconds">
+<input type="hidden" name="q27_1_question_ended_at" id="q27_1_question_ended_at">
+<input type="hidden" name="q27_1_question_seconds" id="q27_1_question_seconds">
+<input type="hidden" name="q27_1_question_visits" id="q27_1_question_visits">
+<input type="hidden" name="q27_1_time_to_first_attempt_seconds" id="q27_1_time_to_first_attempt_seconds">
+<input type="hidden" name="q27_1_time_to_correct_seconds" id="q27_1_time_to_correct_seconds">
+<input type="hidden" name="q27_1_time_after_correct_seconds" id="q27_1_time_after_correct_seconds">
+<input type="hidden" name="q27_1_attempt_timing_history" id="q27_1_attempt_timing_history">
+<input type="hidden" name="q27_1_time_between_attempts" id="q27_1_time_between_attempts">
+<input type="hidden" name="q27_1_average_seconds_per_attempt" id="q27_1_average_seconds_per_attempt">
+<input type="hidden" name="q27_1_last_interaction_seconds" id="q27_1_last_interaction_seconds">
+<input type="hidden" name="q27_1_navigation_sequence" id="q27_1_navigation_sequence">
+<input type="hidden" name="q27_1_self_correction_count" id="q27_1_self_correction_count">
+<input type="hidden" name="q27_1_self_correction_index" id="q27_1_self_correction_index">
+<input type="hidden" name="q27_1_self_correction_history" id="q27_1_self_correction_history">
+<input type="hidden" name="q27_1_correct" id="q27_1_correct">
+<input type="hidden" name="q28_1_strand" id="q28_1_strand">
+<input type="hidden" name="q28_1_prompt" id="q28_1_prompt">
+<input type="hidden" name="q28_1_visual" id="q28_1_visual">
+<input type="hidden" name="q28_1_correct_answer" id="q28_1_correct_answer">
+<input type="hidden" name="q28_1_student_answer" id="q28_1_student_answer">
+<input type="hidden" name="q28_1_first_checked_answer" id="q28_1_first_checked_answer">
+<input type="hidden" name="q28_1_attempt_count" id="q28_1_attempt_count">
+<input type="hidden" name="q28_1_attempt_index" id="q28_1_attempt_index">
+<input type="hidden" name="q28_1_attempt_history" id="q28_1_attempt_history">
+<input type="hidden" name="q28_1_correct_after_attempt" id="q28_1_correct_after_attempt">
+<input type="hidden" name="q28_1_teacher_support_level" id="q28_1_teacher_support_level">
+<input type="hidden" name="q28_1_teacher_support_cat" id="q28_1_teacher_support_cat">
+<input type="hidden" name="q28_1_teacher_support_locked_at" id="q28_1_teacher_support_locked_at">
+<input type="hidden" name="q28_1_question_started_at" id="q28_1_question_started_at">
+<input type="hidden" name="q28_1_first_view_seconds" id="q28_1_first_view_seconds">
+<input type="hidden" name="q28_1_question_ended_at" id="q28_1_question_ended_at">
+<input type="hidden" name="q28_1_question_seconds" id="q28_1_question_seconds">
+<input type="hidden" name="q28_1_question_visits" id="q28_1_question_visits">
+<input type="hidden" name="q28_1_time_to_first_attempt_seconds" id="q28_1_time_to_first_attempt_seconds">
+<input type="hidden" name="q28_1_time_to_correct_seconds" id="q28_1_time_to_correct_seconds">
+<input type="hidden" name="q28_1_time_after_correct_seconds" id="q28_1_time_after_correct_seconds">
+<input type="hidden" name="q28_1_attempt_timing_history" id="q28_1_attempt_timing_history">
+<input type="hidden" name="q28_1_time_between_attempts" id="q28_1_time_between_attempts">
+<input type="hidden" name="q28_1_average_seconds_per_attempt" id="q28_1_average_seconds_per_attempt">
+<input type="hidden" name="q28_1_last_interaction_seconds" id="q28_1_last_interaction_seconds">
+<input type="hidden" name="q28_1_navigation_sequence" id="q28_1_navigation_sequence">
+<input type="hidden" name="q28_1_self_correction_count" id="q28_1_self_correction_count">
+<input type="hidden" name="q28_1_self_correction_index" id="q28_1_self_correction_index">
+<input type="hidden" name="q28_1_self_correction_history" id="q28_1_self_correction_history">
+<input type="hidden" name="q28_1_correct" id="q28_1_correct">
+<input type="hidden" name="q29_1_strand" id="q29_1_strand">
+<input type="hidden" name="q29_1_prompt" id="q29_1_prompt">
+<input type="hidden" name="q29_1_visual" id="q29_1_visual">
+<input type="hidden" name="q29_1_correct_answer" id="q29_1_correct_answer">
+<input type="hidden" name="q29_1_student_answer" id="q29_1_student_answer">
+<input type="hidden" name="q29_1_first_checked_answer" id="q29_1_first_checked_answer">
+<input type="hidden" name="q29_1_attempt_count" id="q29_1_attempt_count">
+<input type="hidden" name="q29_1_attempt_index" id="q29_1_attempt_index">
+<input type="hidden" name="q29_1_attempt_history" id="q29_1_attempt_history">
+<input type="hidden" name="q29_1_correct_after_attempt" id="q29_1_correct_after_attempt">
+<input type="hidden" name="q29_1_teacher_support_level" id="q29_1_teacher_support_level">
+<input type="hidden" name="q29_1_teacher_support_cat" id="q29_1_teacher_support_cat">
+<input type="hidden" name="q29_1_teacher_support_locked_at" id="q29_1_teacher_support_locked_at">
+<input type="hidden" name="q29_1_question_started_at" id="q29_1_question_started_at">
+<input type="hidden" name="q29_1_first_view_seconds" id="q29_1_first_view_seconds">
+<input type="hidden" name="q29_1_question_ended_at" id="q29_1_question_ended_at">
+<input type="hidden" name="q29_1_question_seconds" id="q29_1_question_seconds">
+<input type="hidden" name="q29_1_question_visits" id="q29_1_question_visits">
+<input type="hidden" name="q29_1_time_to_first_attempt_seconds" id="q29_1_time_to_first_attempt_seconds">
+<input type="hidden" name="q29_1_time_to_correct_seconds" id="q29_1_time_to_correct_seconds">
+<input type="hidden" name="q29_1_time_after_correct_seconds" id="q29_1_time_after_correct_seconds">
+<input type="hidden" name="q29_1_attempt_timing_history" id="q29_1_attempt_timing_history">
+<input type="hidden" name="q29_1_time_between_attempts" id="q29_1_time_between_attempts">
+<input type="hidden" name="q29_1_average_seconds_per_attempt" id="q29_1_average_seconds_per_attempt">
+<input type="hidden" name="q29_1_last_interaction_seconds" id="q29_1_last_interaction_seconds">
+<input type="hidden" name="q29_1_navigation_sequence" id="q29_1_navigation_sequence">
+<input type="hidden" name="q29_1_self_correction_count" id="q29_1_self_correction_count">
+<input type="hidden" name="q29_1_self_correction_index" id="q29_1_self_correction_index">
+<input type="hidden" name="q29_1_self_correction_history" id="q29_1_self_correction_history">
+<input type="hidden" name="q29_1_correct" id="q29_1_correct">
+<input type="hidden" name="q30_1_strand" id="q30_1_strand">
+<input type="hidden" name="q30_1_prompt" id="q30_1_prompt">
+<input type="hidden" name="q30_1_visual" id="q30_1_visual">
+<input type="hidden" name="q30_1_correct_answer" id="q30_1_correct_answer">
+<input type="hidden" name="q30_1_student_answer" id="q30_1_student_answer">
+<input type="hidden" name="q30_1_first_checked_answer" id="q30_1_first_checked_answer">
+<input type="hidden" name="q30_1_attempt_count" id="q30_1_attempt_count">
+<input type="hidden" name="q30_1_attempt_index" id="q30_1_attempt_index">
+<input type="hidden" name="q30_1_attempt_history" id="q30_1_attempt_history">
+<input type="hidden" name="q30_1_correct_after_attempt" id="q30_1_correct_after_attempt">
+<input type="hidden" name="q30_1_teacher_support_level" id="q30_1_teacher_support_level">
+<input type="hidden" name="q30_1_teacher_support_cat" id="q30_1_teacher_support_cat">
+<input type="hidden" name="q30_1_teacher_support_locked_at" id="q30_1_teacher_support_locked_at">
+<input type="hidden" name="q30_1_question_started_at" id="q30_1_question_started_at">
+<input type="hidden" name="q30_1_first_view_seconds" id="q30_1_first_view_seconds">
+<input type="hidden" name="q30_1_question_ended_at" id="q30_1_question_ended_at">
+<input type="hidden" name="q30_1_question_seconds" id="q30_1_question_seconds">
+<input type="hidden" name="q30_1_question_visits" id="q30_1_question_visits">
+<input type="hidden" name="q30_1_time_to_first_attempt_seconds" id="q30_1_time_to_first_attempt_seconds">
+<input type="hidden" name="q30_1_time_to_correct_seconds" id="q30_1_time_to_correct_seconds">
+<input type="hidden" name="q30_1_time_after_correct_seconds" id="q30_1_time_after_correct_seconds">
+<input type="hidden" name="q30_1_attempt_timing_history" id="q30_1_attempt_timing_history">
+<input type="hidden" name="q30_1_time_between_attempts" id="q30_1_time_between_attempts">
+<input type="hidden" name="q30_1_average_seconds_per_attempt" id="q30_1_average_seconds_per_attempt">
+<input type="hidden" name="q30_1_last_interaction_seconds" id="q30_1_last_interaction_seconds">
+<input type="hidden" name="q30_1_navigation_sequence" id="q30_1_navigation_sequence">
+<input type="hidden" name="q30_1_self_correction_count" id="q30_1_self_correction_count">
+<input type="hidden" name="q30_1_self_correction_index" id="q30_1_self_correction_index">
+<input type="hidden" name="q30_1_self_correction_history" id="q30_1_self_correction_history">
+<input type="hidden" name="q30_1_correct" id="q30_1_correct">
+<input type="hidden" name="q31_1_strand" id="q31_1_strand">
+<input type="hidden" name="q31_1_prompt" id="q31_1_prompt">
+<input type="hidden" name="q31_1_visual" id="q31_1_visual">
+<input type="hidden" name="q31_1_correct_answer" id="q31_1_correct_answer">
+<input type="hidden" name="q31_1_student_answer" id="q31_1_student_answer">
+<input type="hidden" name="q31_1_first_checked_answer" id="q31_1_first_checked_answer">
+<input type="hidden" name="q31_1_attempt_count" id="q31_1_attempt_count">
+<input type="hidden" name="q31_1_attempt_index" id="q31_1_attempt_index">
+<input type="hidden" name="q31_1_attempt_history" id="q31_1_attempt_history">
+<input type="hidden" name="q31_1_correct_after_attempt" id="q31_1_correct_after_attempt">
+<input type="hidden" name="q31_1_teacher_support_level" id="q31_1_teacher_support_level">
+<input type="hidden" name="q31_1_teacher_support_cat" id="q31_1_teacher_support_cat">
+<input type="hidden" name="q31_1_teacher_support_locked_at" id="q31_1_teacher_support_locked_at">
+<input type="hidden" name="q31_1_question_started_at" id="q31_1_question_started_at">
+<input type="hidden" name="q31_1_first_view_seconds" id="q31_1_first_view_seconds">
+<input type="hidden" name="q31_1_question_ended_at" id="q31_1_question_ended_at">
+<input type="hidden" name="q31_1_question_seconds" id="q31_1_question_seconds">
+<input type="hidden" name="q31_1_question_visits" id="q31_1_question_visits">
+<input type="hidden" name="q31_1_time_to_first_attempt_seconds" id="q31_1_time_to_first_attempt_seconds">
+<input type="hidden" name="q31_1_time_to_correct_seconds" id="q31_1_time_to_correct_seconds">
+<input type="hidden" name="q31_1_time_after_correct_seconds" id="q31_1_time_after_correct_seconds">
+<input type="hidden" name="q31_1_attempt_timing_history" id="q31_1_attempt_timing_history">
+<input type="hidden" name="q31_1_time_between_attempts" id="q31_1_time_between_attempts">
+<input type="hidden" name="q31_1_average_seconds_per_attempt" id="q31_1_average_seconds_per_attempt">
+<input type="hidden" name="q31_1_last_interaction_seconds" id="q31_1_last_interaction_seconds">
+<input type="hidden" name="q31_1_navigation_sequence" id="q31_1_navigation_sequence">
+<input type="hidden" name="q31_1_self_correction_count" id="q31_1_self_correction_count">
+<input type="hidden" name="q31_1_self_correction_index" id="q31_1_self_correction_index">
+<input type="hidden" name="q31_1_self_correction_history" id="q31_1_self_correction_history">
+<input type="hidden" name="q31_1_correct" id="q31_1_correct">
+<input type="hidden" name="q32_1_strand" id="q32_1_strand">
+<input type="hidden" name="q32_1_prompt" id="q32_1_prompt">
+<input type="hidden" name="q32_1_visual" id="q32_1_visual">
+<input type="hidden" name="q32_1_correct_answer" id="q32_1_correct_answer">
+<input type="hidden" name="q32_1_student_answer" id="q32_1_student_answer">
+<input type="hidden" name="q32_1_first_checked_answer" id="q32_1_first_checked_answer">
+<input type="hidden" name="q32_1_attempt_count" id="q32_1_attempt_count">
+<input type="hidden" name="q32_1_attempt_index" id="q32_1_attempt_index">
+<input type="hidden" name="q32_1_attempt_history" id="q32_1_attempt_history">
+<input type="hidden" name="q32_1_correct_after_attempt" id="q32_1_correct_after_attempt">
+<input type="hidden" name="q32_1_teacher_support_level" id="q32_1_teacher_support_level">
+<input type="hidden" name="q32_1_teacher_support_cat" id="q32_1_teacher_support_cat">
+<input type="hidden" name="q32_1_teacher_support_locked_at" id="q32_1_teacher_support_locked_at">
+<input type="hidden" name="q32_1_question_started_at" id="q32_1_question_started_at">
+<input type="hidden" name="q32_1_first_view_seconds" id="q32_1_first_view_seconds">
+<input type="hidden" name="q32_1_question_ended_at" id="q32_1_question_ended_at">
+<input type="hidden" name="q32_1_question_seconds" id="q32_1_question_seconds">
+<input type="hidden" name="q32_1_question_visits" id="q32_1_question_visits">
+<input type="hidden" name="q32_1_time_to_first_attempt_seconds" id="q32_1_time_to_first_attempt_seconds">
+<input type="hidden" name="q32_1_time_to_correct_seconds" id="q32_1_time_to_correct_seconds">
+<input type="hidden" name="q32_1_time_after_correct_seconds" id="q32_1_time_after_correct_seconds">
+<input type="hidden" name="q32_1_attempt_timing_history" id="q32_1_attempt_timing_history">
+<input type="hidden" name="q32_1_time_between_attempts" id="q32_1_time_between_attempts">
+<input type="hidden" name="q32_1_average_seconds_per_attempt" id="q32_1_average_seconds_per_attempt">
+<input type="hidden" name="q32_1_last_interaction_seconds" id="q32_1_last_interaction_seconds">
+<input type="hidden" name="q32_1_navigation_sequence" id="q32_1_navigation_sequence">
+<input type="hidden" name="q32_1_self_correction_count" id="q32_1_self_correction_count">
+<input type="hidden" name="q32_1_self_correction_index" id="q32_1_self_correction_index">
+<input type="hidden" name="q32_1_self_correction_history" id="q32_1_self_correction_history">
+<input type="hidden" name="q32_1_correct" id="q32_1_correct">
+<input type="hidden" name="q33_1_strand" id="q33_1_strand">
+<input type="hidden" name="q33_1_prompt" id="q33_1_prompt">
+<input type="hidden" name="q33_1_visual" id="q33_1_visual">
+<input type="hidden" name="q33_1_correct_answer" id="q33_1_correct_answer">
+<input type="hidden" name="q33_1_student_answer" id="q33_1_student_answer">
+<input type="hidden" name="q33_1_first_checked_answer" id="q33_1_first_checked_answer">
+<input type="hidden" name="q33_1_attempt_count" id="q33_1_attempt_count">
+<input type="hidden" name="q33_1_attempt_index" id="q33_1_attempt_index">
+<input type="hidden" name="q33_1_attempt_history" id="q33_1_attempt_history">
+<input type="hidden" name="q33_1_correct_after_attempt" id="q33_1_correct_after_attempt">
+<input type="hidden" name="q33_1_teacher_support_level" id="q33_1_teacher_support_level">
+<input type="hidden" name="q33_1_teacher_support_cat" id="q33_1_teacher_support_cat">
+<input type="hidden" name="q33_1_teacher_support_locked_at" id="q33_1_teacher_support_locked_at">
+<input type="hidden" name="q33_1_question_started_at" id="q33_1_question_started_at">
+<input type="hidden" name="q33_1_first_view_seconds" id="q33_1_first_view_seconds">
+<input type="hidden" name="q33_1_question_ended_at" id="q33_1_question_ended_at">
+<input type="hidden" name="q33_1_question_seconds" id="q33_1_question_seconds">
+<input type="hidden" name="q33_1_question_visits" id="q33_1_question_visits">
+<input type="hidden" name="q33_1_time_to_first_attempt_seconds" id="q33_1_time_to_first_attempt_seconds">
+<input type="hidden" name="q33_1_time_to_correct_seconds" id="q33_1_time_to_correct_seconds">
+<input type="hidden" name="q33_1_time_after_correct_seconds" id="q33_1_time_after_correct_seconds">
+<input type="hidden" name="q33_1_attempt_timing_history" id="q33_1_attempt_timing_history">
+<input type="hidden" name="q33_1_time_between_attempts" id="q33_1_time_between_attempts">
+<input type="hidden" name="q33_1_average_seconds_per_attempt" id="q33_1_average_seconds_per_attempt">
+<input type="hidden" name="q33_1_last_interaction_seconds" id="q33_1_last_interaction_seconds">
+<input type="hidden" name="q33_1_navigation_sequence" id="q33_1_navigation_sequence">
+<input type="hidden" name="q33_1_self_correction_count" id="q33_1_self_correction_count">
+<input type="hidden" name="q33_1_self_correction_index" id="q33_1_self_correction_index">
+<input type="hidden" name="q33_1_self_correction_history" id="q33_1_self_correction_history">
+<input type="hidden" name="q33_1_correct" id="q33_1_correct">
+<input type="hidden" name="q34_1_strand" id="q34_1_strand">
+<input type="hidden" name="q34_1_prompt" id="q34_1_prompt">
+<input type="hidden" name="q34_1_visual" id="q34_1_visual">
+<input type="hidden" name="q34_1_correct_answer" id="q34_1_correct_answer">
+<input type="hidden" name="q34_1_student_answer" id="q34_1_student_answer">
+<input type="hidden" name="q34_1_first_checked_answer" id="q34_1_first_checked_answer">
+<input type="hidden" name="q34_1_attempt_count" id="q34_1_attempt_count">
+<input type="hidden" name="q34_1_attempt_index" id="q34_1_attempt_index">
+<input type="hidden" name="q34_1_attempt_history" id="q34_1_attempt_history">
+<input type="hidden" name="q34_1_correct_after_attempt" id="q34_1_correct_after_attempt">
+<input type="hidden" name="q34_1_teacher_support_level" id="q34_1_teacher_support_level">
+<input type="hidden" name="q34_1_teacher_support_cat" id="q34_1_teacher_support_cat">
+<input type="hidden" name="q34_1_teacher_support_locked_at" id="q34_1_teacher_support_locked_at">
+<input type="hidden" name="q34_1_question_started_at" id="q34_1_question_started_at">
+<input type="hidden" name="q34_1_first_view_seconds" id="q34_1_first_view_seconds">
+<input type="hidden" name="q34_1_question_ended_at" id="q34_1_question_ended_at">
+<input type="hidden" name="q34_1_question_seconds" id="q34_1_question_seconds">
+<input type="hidden" name="q34_1_question_visits" id="q34_1_question_visits">
+<input type="hidden" name="q34_1_time_to_first_attempt_seconds" id="q34_1_time_to_first_attempt_seconds">
+<input type="hidden" name="q34_1_time_to_correct_seconds" id="q34_1_time_to_correct_seconds">
+<input type="hidden" name="q34_1_time_after_correct_seconds" id="q34_1_time_after_correct_seconds">
+<input type="hidden" name="q34_1_attempt_timing_history" id="q34_1_attempt_timing_history">
+<input type="hidden" name="q34_1_time_between_attempts" id="q34_1_time_between_attempts">
+<input type="hidden" name="q34_1_average_seconds_per_attempt" id="q34_1_average_seconds_per_attempt">
+<input type="hidden" name="q34_1_last_interaction_seconds" id="q34_1_last_interaction_seconds">
+<input type="hidden" name="q34_1_navigation_sequence" id="q34_1_navigation_sequence">
+<input type="hidden" name="q34_1_self_correction_count" id="q34_1_self_correction_count">
+<input type="hidden" name="q34_1_self_correction_index" id="q34_1_self_correction_index">
+<input type="hidden" name="q34_1_self_correction_history" id="q34_1_self_correction_history">
+<input type="hidden" name="q34_1_correct" id="q34_1_correct">
+</form>
+</main>
+
+<script>
+const QUESTIONS = [{"strand": "Place Value", "visual": "blocks126", "prompt": "100 + 20 + 6 is the same as which number?", "answer": "126", "choices": ["1,026", "100,206", "126", "1,206"]}, {"strand": "Place Value", "visual": "expanded175", "prompt": "What is 175 in expanded form?", "answer": "100 + 70 + 5", "choices": ["100 + 70 + 5", "100 + 7 + 5", "10 + 70 + 5", "175 + 0"]}, {"strand": "Place Value", "visual": "hto138", "prompt": "In the number 138, how many tens are there?", "answer": "3", "choices": ["1", "3", "8", "138"]}, {"strand": "Place Value", "visual": "compare125", "prompt": "Compare: 125 ___ 115", "answer": ">", "choices": ["<", ">", "="]}, {"strand": "Place Value", "visual": "orderNums", "prompt": "Put these numbers in order from least to greatest: 128, 109, 76", "answer": "76, 109, 128", "choices": ["76, 109, 128", "128, 109, 76", "109, 76, 128", "76, 128, 109"]}, {"strand": "Place Value", "visual": "skip25", "prompt": "Skip count by 25s: 25, ___, ___", "answer": "50, 75", "choices": ["30, 35", "50, 75", "75, 100", "45, 65"]}, {"strand": "Place Value", "visual": "skip20", "prompt": "Skip count by 20s: 20, ___, ___", "answer": "40, 60", "choices": ["25, 30", "40, 60", "60, 80", "30, 50"]}, {"strand": "Place Value", "visual": "evenOdd", "prompt": "Which number is even?", "answer": "108", "choices": ["131", "145", "183", "108"]}, {"strand": "Operations", "visual": "addDots", "prompt": "5 + 5 = ?", "answer": "10", "choices": ["5", "10", "15", "20"]}, {"strand": "Operations", "visual": "tenframe12", "prompt": "8 + 4 = ?", "answer": "12", "choices": ["10", "11", "12", "14"]}, {"strand": "Operations", "visual": "sub18", "prompt": "18 - 8 = ?", "answer": "10", "choices": ["8", "9", "10", "18"]}, {"strand": "Operations", "visual": "sub13", "prompt": "13 - 2 = ?", "answer": "11", "choices": ["9", "10", "11", "15"]}, {"strand": "Operations", "visual": "stack39", "prompt": "39 + 20 = ?", "answer": "59", "choices": ["49", "59", "69", "3920"]}, {"strand": "Operations", "visual": "stack53", "prompt": "53 - 22 = ?", "answer": "31", "choices": ["21", "31", "35", "75"]}, {"strand": "Fair Share", "visual": "cookies12", "prompt": "You have 12 cookies and share them equally with 6 friends. How many cookies does each friend get?", "answer": "2", "choices": ["2", "3", "6", "12"]}, {"strand": "Fair Share", "visual": "pizza6", "prompt": "A pizza has 6 slices. It is shared equally by 3 friends. How many slices does each friend get?", "answer": "2", "choices": ["1", "2", "3", "6"]}, {"strand": "Fractions", "visual": "halfCircle", "prompt": "Which fraction is shaded?", "answer": "1/2", "choices": ["1/2", "1/3", "1/4", "2/3"]}, {"strand": "Fractions", "visual": "thirds", "prompt": "A shape is split into 3 equal parts. One part is shaded. What fraction is shaded?", "answer": "1/3", "choices": ["1/2", "1/3", "2/3", "3/3"]}, {"strand": "Fractions", "visual": "equivHalf", "prompt": "Are 1/2 and 2/4 equal fractions?", "answer": "Yes", "choices": ["Yes", "No"]}, {"strand": "Patterns", "visual": "shapePattern", "prompt": "What attribute is changing in this pattern: circle, small circle, triangle, circle, small circle, triangle?", "answer": "Shape", "choices": ["Colour", "Texture", "Shape", "No attributes"]}, {"strand": "Patterns", "visual": "abcPattern", "prompt": "What is the pattern rule? A, A, B, C, A, A, B, C", "answer": "A, A, B, C repeats", "choices": ["A, B repeats", "A, A, B, C repeats", "Add 4", "Subtract 1"]}, {"strand": "Patterns", "visual": "numberPattern4", "prompt": "What number comes next? 4, 8, 12, 16, ___", "answer": "20", "choices": ["18", "20", "24", "32"]}, {"strand": "Algebra", "visual": "balance2", "prompt": "What number needs to be added to 5 + 5 to equal 8 + 4?", "answer": "2", "choices": ["1", "2", "3", "4"]}, {"strand": "Algebra", "visual": "trueFalse28", "prompt": "True or false: 25 + 3 = 48 - 20", "answer": "True", "choices": ["True", "False"]}, {"strand": "Algebra", "visual": "missingBox", "prompt": "What number makes this true? 10 + □ = 15", "answer": "5", "choices": ["3", "4", "5", "6"]}, {"strand": "Algebra", "visual": "equal35", "prompt": "Which equation equals 35?", "answer": "20 + 15", "choices": ["10 + 15", "20 + 15", "50 - 10", "15 + 16"]}, {"strand": "Data Literacy", "visual": "barGraph", "prompt": "Ways friends get to school: Walk 5, Bus 6, Car 6, Bicycle 3. Which two categories are tied?", "answer": "Bus and Car", "choices": ["Walk and Bus", "Bus and Car", "Car and Bicycle", "Walk and Bicycle"]}, {"strand": "Probability", "visual": "dieEven", "prompt": "If you roll a standard 6-sided die, what is the chance of rolling an even number?", "answer": "Possible", "choices": ["Impossible", "Possible", "Certain"]}, {"strand": "Probability", "visual": "spinner1", "prompt": "A spinner has 1, 1, 1, 1, 2, 3. What is the chance of spinning 1?", "answer": "Possible", "choices": ["Impossible", "Possible", "Certain"]}, {"strand": "Probability", "visual": "marblesBlue", "prompt": "A jar has only red and yellow marbles. What is the chance of picking a blue marble?", "answer": "Impossible", "choices": ["Impossible", "Possible", "Certain"]}, {"strand": "Probability", "visual": "sunrise", "prompt": "What is the chance that the sun will rise tomorrow?", "answer": "Certain", "choices": ["Impossible", "Possible", "Certain"]}, {"strand": "Geometry", "visual": "congruent", "prompt": "Are two shapes congruent if they are the same shape and same size?", "answer": "Congruent", "choices": ["Congruent", "Not congruent"]}, {"strand": "Measurement", "visual": "metre", "prompt": "How many centimetres are in 1 metre?", "answer": "100", "choices": ["10", "60", "100", "1000"]}, {"strand": "Money", "visual": "coins50", "prompt": "Which coins make 50 cents?", "answer": "2 quarters", "choices": ["2 nickels", "2 dimes", "2 quarters", "1 nickel and 1 dime"]}];
+let studentId="",currentPage=0,startTime=null,totalTimer=null,pageTimer=null,pageStart=null,pageTimes={},pageVisits={},answers={},attempts={},selfCorrections={},firstChecked={},correctAfter={},firstAttemptTime={},correctTime={},afterCorrectTime={},attemptTiming={},lastInteraction={},nav=[],support={},submitted=false;
+
+const $=id=>document.getElementById(id);
+function nowISO(){return new Date().toISOString()}
+function secondsSince(t){return Math.max(0,Math.floor((Date.now()-t)/1000))}
+function qKey(p){return "q"+(p+1)}
+function storageKey(){return "cat2pre_state_"+studentId}
+function saveState(){if(!studentId)return;localStorage.setItem(storageKey(),JSON.stringify({currentPage,start:startTime, pageTimes,pageVisits,answers,attempts,selfCorrections,firstChecked,correctAfter,firstAttemptTime,correctTime,afterCorrectTime,attemptTiming,lastInteraction,nav,support}))}
+function loadState(){try{let s=JSON.parse(localStorage.getItem(storageKey())||"{}");if(s.start){currentPage=s.currentPage||0;startTime=s.start;pageTimes=s.pageTimes||{};pageVisits=s.pageVisits||{};answers=s.answers||{};attempts=s.attempts||{};selfCorrections=s.selfCorrections||{};firstChecked=s.firstChecked||{};correctAfter=s.correctAfter||{};firstAttemptTime=s.firstAttemptTime||{};correctTime=s.correctTime||{};afterCorrectTime=s.afterCorrectTime||{};attemptTiming=s.attemptTiming||{};lastInteraction=s.lastInteraction||{};nav=s.nav||[];support=s.support||{};return true}}catch(e){}return false}
+function pushNav(action,p=currentPage){nav.push({action,page:p+1,time:nowISO()});saveState()}
+
+function visualHTML(type){
+ if(type==="blocks126")return '<div class="block hundred"></div><div class="block ten"></div><div class="block ten"></div><div class="block one"></div><div class="block one"></div><div class="block one"></div><div class="block one"></div><div class="block one"></div><div class="block one"></div>';
+ if(type==="expanded175")return '<div class="block hundred"></div>'+('<div class="block ten"></div>'.repeat(7))+('<div class="block one"></div>'.repeat(5));
+ if(type==="hto138")return '<b style="font-size:34px">138</b><table style="border-collapse:collapse;font-size:24px"><tr><th style="border:3px solid #111;padding:8px">H</th><th style="border:3px solid #111;padding:8px">T</th><th style="border:3px solid #111;padding:8px">O</th></tr><tr><td style="border:3px solid #111;padding:8px">1</td><td style="border:3px solid #111;padding:8px">?</td><td style="border:3px solid #111;padding:8px">8</td></tr></table>';
+ if(type==="compare125")return '<b style="font-size:40px">125 __ 115</b>';
+ if(type==="orderNums")return '<span class="shape">128</span><span class="shape">109</span><span class="shape">76</span>';
+ if(type==="skip25")return '<b style="font-size:36px">25 → ? → ?</b>';
+ if(type==="skip20")return '<b style="font-size:36px">20 → ? → ?</b>';
+ if(type==="evenOdd")return '<span class="coin">131</span><span class="coin">145</span><span class="coin">183</span><span class="coin">108</span>';
+ if(type==="addDots")return '<div>'+('<span class="dot"></span>'.repeat(5))+'</div><b style="font-size:34px">+</b><div>'+('<span class="dot"></span>'.repeat(5))+'</div>';
+ if(type==="tenframe12")return '<b style="font-size:40px">8 + 4</b><div>'+('<span class="dot"></span>'.repeat(8))+('<span class="openDot"></span>'.repeat(4))+'</div>';
+ if(type==="sub18")return '<b style="font-size:40px">18 - 8</b>';
+ if(type==="sub13")return '<b style="font-size:40px">13 - 2</b>';
+ if(type==="stack39")return '<b style="font-size:40px">39<br>+20</b>';
+ if(type==="stack53")return '<b style="font-size:40px">53<br>-22</b>';
+ if(type==="cookies12")return '🍪🍪🍪🍪🍪🍪🍪🍪🍪🍪🍪🍪<b style="font-size:30px"> share with 6</b>';
+ if(type==="pizza6")return '<span style="font-size:72px">🍕</span><b style="font-size:30px">6 slices ÷ 3 friends</b>';
+ if(type==="halfCircle")return '<div class="fractionCircle"></div><b style="font-size:30px">shaded?</b>';
+ if(type==="thirds")return '<div class="thirdCircle"></div><b style="font-size:30px">1 of 3 parts</b>';
+ if(type==="equivHalf")return '<div class="fractionCircle"></div><b style="font-size:34px">=</b><div class="quarterCircle"></div>';
+ if(type==="shapePattern")return '<span class="shape">⚪</span><span class="shape" style="font-size:30px">⚪</span><span class="shape">△</span><span class="shape">⚪</span><span class="shape" style="font-size:30px">⚪</span><span class="shape">△</span>';
+ if(type==="abcPattern")return '<b style="font-size:34px">A A B C | A A B C</b>';
+ if(type==="numberPattern4")return '<b style="font-size:38px">4, 8, 12, 16, ?</b>';
+ if(type==="balance2")return '<div class="balance">5+5 ⚖️ 8+4</div>';
+ if(type==="trueFalse28")return '<div class="balance">25+3 ⚖️ 48-20</div>';
+ if(type==="missingBox")return '<b style="font-size:42px">10 + □ = 15</b>';
+ if(type==="equal35")return '<b style="font-size:42px">= 35</b>';
+ if(type==="barGraph")return '<div><div class="bar" style="height:50px"></div><div class="bar" style="height:60px"></div><div class="bar" style="height:60px"></div><div class="bar" style="height:30px"></div><br><b>Walk Bus Car Bike</b></div>';
+ if(type==="dieEven")return '<span class="shape">⚀</span><span class="shape">⚁</span><span class="shape">⚂</span><span class="shape">⚃</span><span class="shape">⚄</span><span class="shape">⚅</span>';
+ if(type==="spinner1")return '<b style="font-size:38px">Spinner: 1, 1, 1, 1, 2, 3</b>';
+ if(type==="marblesBlue")return '<span class="coin" style="background:#ff9999">R</span><span class="coin" style="background:#ffec8b">Y</span><span class="coin" style="background:#ff9999">R</span><span class="coin" style="background:#ffec8b">Y</span>';
+ if(type==="sunrise")return '<span style="font-size:80px">☀️</span>';
+ if(type==="congruent")return '<span class="shape">△</span><span class="shape">△</span><b style="font-size:30px">same size?</b>';
+ if(type==="metre")return '<b style="font-size:42px">1 m = ? cm</b>';
+ if(type==="coins50")return '<div class="coin">25¢</div><div class="coin">25¢</div>';
+ return '<span style="font-size:70px">🐱</span>';
+}
+function supportHTML(p){
+ const saved=support[qKey(p)];
+ const locked=!!saved;
+ const opts=[["cat-white","Independent"],["cat-grey","Some teacher support"],["cat-orange","Full teacher support"]];
+ return '<div class="support-box"><div class="support-options">'+opts.map(o=>`<button type="button" class="support-btn ${saved&&saved.level===o[1]?'selected':''} ${locked?'locked':''}" data-cat="${o[0]}" data-level="${o[1]}" ${locked?'disabled':''}><span class="cute-cat ${o[0]}"><span class="cat-eyes"></span><span class="cat-nose"></span><span class="cat-smile">⌣</span></span></button>`).join("")+'</div></div>';
+}
+function optionsHTML(q,p){return q.choices.map(c=>`<div class="cat-option" data-value="${c}">${c}</div>`).join("")}
+
+function elapsedPageSeconds(p=currentPage){let k=qKey(p);let stored=pageTimes[k]||0;if(p===currentPage&&pageStart)stored+=secondsSince(pageStart);return stored}
+function savePageTime(){if(pageStart){let k=qKey(currentPage);pageTimes[k]=elapsedPageSeconds(currentPage);pageStart=null;saveState()}}
+function startPageTime(){let k=qKey(currentPage);pageStart=Date.now();pageVisits[k]=(pageVisits[k]||0)+1;if(!pageTimes[k])pageTimes[k]=0;pushNav("view",currentPage);updatePageTimer();if(pageTimer)clearInterval(pageTimer);pageTimer=setInterval(updatePageTimer,1000)}
+function updateTotalTimer(){if(!startTime)return;let sec=Math.floor((Date.now()-new Date(startTime).getTime())/1000);$("liveTimer").textContent=`⏱️ Total: ${Math.floor(sec/60)} min ${sec%60} sec`}
+function updatePageTimer(){let sec=elapsedPageSeconds();$("pageTimer").textContent=`⏳ Page: ${Math.floor(sec/60)} min ${sec%60} sec`}
+
+function renderTabs(){$("tabs").innerHTML=QUESTIONS.map((_,i)=>`<button type="button" class="page-tab ${i===currentPage?'active':''}" data-page="${i}">${i+1}</button>`).join("");document.querySelectorAll(".page-tab").forEach(b=>b.onclick=()=>goToPage(Number(b.dataset.page)))}
+function renderPage(){renderTabs();let q=QUESTIONS[currentPage],k=qKey(currentPage),ans=answers[k]||"";$("pageTitle").textContent=`Page ${currentPage+1} of ${QUESTIONS.length}`;$("activity").innerHTML=`<div class="card"><div class="strand">${q.strand}</div><div class="visual">${visualHTML(q.visual)}</div><div class="prompt">${q.prompt}</div>${supportHTML(currentPage)}<div class="cat-picker-wrap" data-answer="${q.answer}"><button type="button" class="cat-picker" data-value="${ans}">${ans||"❓ Choose answer"} ▾</button><div class="cat-menu">${optionsHTML(q,currentPage)}</div></div><div class="track" id="track"></div></div>`;setupControls();updateTrack();startPageTime()}
+function setupControls(){document.querySelector(".cat-picker").onclick=e=>{e.stopPropagation();document.querySelector(".cat-menu").classList.toggle("open")};document.querySelectorAll(".cat-option").forEach(o=>o.onclick=e=>{e.stopPropagation();let k=qKey(currentPage),old=answers[k]||"",val=o.dataset.value;if(old&&old!==val&&!firstChecked[k]){selfCorrections[k]=selfCorrections[k]||[];selfCorrections[k].push({self_correction_index:selfCorrections[k].length+1,from:old,to:val,time:nowISO(),question_seconds:elapsedPageSeconds()})}answers[k]=val;lastInteraction[k]=elapsedPageSeconds();let btn=document.querySelector(".cat-picker");btn.dataset.value=val;btn.textContent=val+" ▾";btn.classList.remove("correct","wrong");document.querySelector(".cat-menu").classList.remove("open");updateTrack();saveState()});document.querySelectorAll(".support-btn").forEach(b=>b.onclick=()=>{let k=qKey(currentPage);if(support[k])return;support[k]={level:b.dataset.level,cat:b.dataset.cat,locked_at:nowISO()};renderPage();saveState()});document.addEventListener("click",()=>{let m=document.querySelector(".cat-menu");if(m)m.classList.remove("open")},{once:true})}
+function updateTrack(){let k=qKey(currentPage),a=attempts[k]||[],s=selfCorrections[k]||[];let t=$("track");if(t)t.innerHTML=`<span>Attempts: ${a.length}</span><span>Self-corrections: ${s.length}</span>`}
+
+function checkPage(){let q=QUESTIONS[currentPage],k=qKey(currentPage),ans=answers[k]||"",ok=String(ans)===String(q.answer);if(ans){attempts[k]=attempts[k]||[];let idx=attempts[k].length+1;attempts[k].push({attempt_index:idx,answer:ans,correct:ok,time:nowISO(),question_seconds:elapsedPageSeconds()});attemptTiming[k]=attemptTiming[k]||[];let prev=attemptTiming[k].length?attemptTiming[k][attemptTiming[k].length-1].seconds:null;attemptTiming[k].push({attempt_index:idx,answer:ans,correct:ok,seconds:elapsedPageSeconds(),time_between_attempts:prev===null?"":Math.max(0,elapsedPageSeconds()-prev),time:nowISO()});if(!firstChecked[k]){firstChecked[k]=ans;firstAttemptTime[k]=elapsedPageSeconds()}if(ok&&!correctAfter[k]){correctAfter[k]=idx;correctTime[k]=elapsedPageSeconds()}lastInteraction[k]=elapsedPageSeconds()}let btn=document.querySelector(".cat-picker");btn.classList.toggle("correct",ok);btn.classList.toggle("wrong",!ok);$("message").textContent=ans?(ok?"Correct.":"Try again."):"Choose an answer first.";updateTrack();saveState()}
+
+function goToPage(n){savePageTime();pushNav("jump_from",currentPage);currentPage=n;pushNav("jump_to",currentPage);renderPage()}
+function nextPage(){if(currentPage<QUESTIONS.length-1)goToPage(currentPage+1)}
+function prevPage(){if(currentPage>0)goToPage(currentPage-1)}
+function resetAll(){if(!confirm("Reset for new student?"))return;if(studentId)localStorage.removeItem(storageKey());location.reload()}
+
+function results(){savePageTime();let completed=nowISO();let totalSec=Math.round((new Date(completed)-new Date(startTime))/1000);let rows=[];let score=0,attempted=0,firstTry=0,totalAttempts=0,totalSelf=0,totalAfterCorrect=0;QUESTIONS.forEach((q,i)=>{let k=qKey(i),ans=answers[k]||"",ok=String(ans)===String(q.answer),a=attempts[k]||[],s=selfCorrections[k]||[],sup=support[k]||{level:"Unmarked",cat:"",locked_at:""};if(ok)score++;if(ans)attempted++;if(ok&&correctAfter[k]===1)firstTry++;totalAttempts+=a.length;totalSelf+=s.length;if(correctTime[k])afterCorrectTime[k]=Math.max(0,(pageTimes[k]||0)-Number(correctTime[k]));totalAfterCorrect+=Number(afterCorrectTime[k]||0);rows.push({page:i+1,item_index:1,strand:q.strand,prompt:q.prompt,visual:q.visual,correct_answer:q.answer,student_answer:ans,first_checked_answer:firstChecked[k]||"",attempted:!!ans,attempt_count:a.length,attempt_index:a.map(x=>x.attempt_index).join("|"),attempt_history:a,correct_after_attempt:correctAfter[k]||"",teacher_support_level:sup.level,teacher_support_cat:sup.cat,teacher_support_locked_at:sup.locked_at,question_started_at:"",first_view_seconds:0,question_ended_at:completed,question_seconds:pageTimes[k]||0,question_visits:pageVisits[k]||0,time_to_first_attempt_seconds:firstAttemptTime[k]||"",time_to_correct_seconds:correctTime[k]||"",time_after_correct_seconds:afterCorrectTime[k]||"",attempt_timing_history:attemptTiming[k]||[],time_between_attempts:(attemptTiming[k]||[]).map(x=>x.time_between_attempts).filter(x=>x!=="").join("|"),average_seconds_per_attempt:(attemptTiming[k]||[]).length?Number(((attemptTiming[k]||[]).reduce((s,x)=>s+Number(x.seconds||0),0)/(attemptTiming[k]||[]).length).toFixed(2)):"",last_interaction_seconds:lastInteraction[k]||"",navigation_sequence:JSON.stringify(nav),self_correction_count:s.length,self_correction_index:s.map(x=>x.self_correction_index).join("|"),self_correction_history:s,correct:ok})});let qa=attempted,extra=Math.max(0,totalAttempts-qa),spq=qa?Number((totalSec/qa).toFixed(2)):0,acc=Number((score/QUESTIONS.length*50).toFixed(2)),fp=Number((firstTry/QUESTIONS.length*25).toFixed(2)),ap=Math.max(0,15-extra),tp=spq<=10?10:spq<=20?8:spq<=30?6:spq<=45?4:2,cds=Number((acc+fp+ap+tp).toFixed(2)),band=cds>=90?"Mastery":cds>=80?"Strong":cds>=70?"Developing":cds>=60?"Needs Support":"Intensive Support";let supportSummary={Independent:0,"Some teacher support":0,"Full teacher support":0,Unmarked:0};rows.forEach(r=>supportSummary[r.teacher_support_level]=(supportSummary[r.teacher_support_level]||0)+1);return {student_id:studentId,score,total:QUESTIONS.length,total_marks:`${score}/${QUESTIONS.length}`,score_percent:Math.round(score/QUESTIONS.length*100),started_at:startTime,completed_at:completed,minutes_taken:Number((totalSec/60).toFixed(2)),seconds_taken:totalSec,questions_attempted:qa,unattempted_count:QUESTIONS.length-qa,correct_count:score,incorrect_count:qa-score,first_try_correct:firstTry,total_attempts:totalAttempts,extra_attempts:extra,total_self_corrections:totalSelf,seconds_per_question:spq,accuracy_points:acc,first_try_points:fp,attempt_points:ap,time_points:tp,cat_diagnostic_score:cds,diagnostic_band:band,page_visits:Object.values(pageVisits).reduce((a,b)=>a+Number(b||0),0),navigation_sequence:JSON.stringify(nav),total_navigation_moves:nav.length,total_question_time_seconds:Object.values(pageTimes).reduce((a,b)=>a+Number(b||0),0),average_question_time_seconds:Number((Object.values(pageTimes).reduce((a,b)=>a+Number(b||0),0)/QUESTIONS.length).toFixed(2)),total_time_after_correct_seconds:totalAfterCorrect,total_attempt_timing_json:JSON.stringify(rows.map(r=>({page:r.page,attempt_timing_history:r.attempt_timing_history}))),teacher_support_summary:JSON.stringify(supportSummary),teacher_support_json:JSON.stringify(rows.map(r=>({page:r.page,teacher_support_level:r.teacher_support_level,teacher_support_cat:r.teacher_support_cat,teacher_support_locked_at:r.teacher_support_locked_at}))),support_independent_count:supportSummary.Independent||0,support_some_count:supportSummary["Some teacher support"]||0,support_full_count:supportSummary["Full teacher support"]||0,support_unmarked_count:supportSummary.Unmarked||0,results_json:JSON.stringify(rows),rows}}
+
+function setField(name,val){let el=document.getElementById(name);if(el)el.value=val==null?"":String(val)}
+function submitAssessment(){let data=results();if(data.questions_attempted<data.total){let code=prompt("This assessment is not finished. Teacher override code required.");if(code!=="259")return;data.submission_type="partial";data.override_used="yes"}else{data.submission_type="complete";data.override_used="no"}Object.keys(data).forEach(k=>{if(k!=="rows")setField(k,data[k])});data.rows.forEach(r=>{let prefix=`q${r.page}_1_`;Object.keys(r).forEach(k=>setField(prefix+k, typeof r[k]==="object"?JSON.stringify(r[k]):r[k]))});submitted=true;localStorage.removeItem(storageKey());$("netlifyForm").submit()}
+
+function start(){let v=$("studentIdEntry").value.trim();if(!/^\d{4}$/.test(v)){$("idMessage").textContent="Please enter a 4-digit ID.";return}studentId=v; if(!loadState()){startTime=nowISO();pushNav("start",0)}$("student_id").value=studentId;$("studentPanel").classList.add("hidden");$("gamePanel").classList.remove("hidden");renderPage();updateTotalTimer();totalTimer=setInterval(updateTotalTimer,1000)}
+$("startBtn").onclick=start;$("checkBtn").onclick=checkPage;$("nextBtn").onclick=nextPage;$("backBtn").onclick=prevPage;$("resetBtn").onclick=resetAll;$("submitBtn").onclick=submitAssessment;
+</script>
+</body>
+</html>
